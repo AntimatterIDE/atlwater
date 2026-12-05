@@ -1,19 +1,18 @@
 import { Button } from "@/components/brand/Button";
+import { SectionIntro } from "@/components/brand/SectionIntro";
 import { site } from "@/content/site";
 
 export function FinalCta() {
   return (
-    <section className="bg-ink text-ice">
-      <div className="container-site section-y grid gap-10 border-t border-white/10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
-        <div>
-          <p className="font-mono text-[0.68rem] uppercase tracking-[0.28em] text-ember">
-            Enquire
-          </p>
-          <h2 className="mt-5 max-w-3xl font-display text-[clamp(2.8rem,6vw,5.4rem)] leading-[0.88]">
-            Certainty starts
-            <span className="block text-ember">with a conversation.</span>
-          </h2>
-        </div>
+    <section className="border-t border-white/10 bg-ink text-ice">
+      <div className="container-site section-y grid gap-10 sm:grid-cols-[1.15fr_0.85fr] sm:items-end">
+        <SectionIntro
+          index="08"
+          label="Enquire"
+          title="Certainty starts"
+          accent="with a conversation."
+          tone="ice"
+        />
         <div>
           <p className="max-w-md text-base leading-relaxed text-ice/70 sm:text-lg">
             Share requirements through the enquiry form, or call. An enquiry

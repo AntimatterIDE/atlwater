@@ -22,7 +22,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-ice/65 transition-colors hover:text-ice"
+                className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-ice/65 transition-colors hover:text-ice"
               >
                 {item.label}
               </Link>
@@ -35,7 +35,7 @@ export function SiteHeader() {
         <div className="flex items-center justify-end gap-3 justify-self-end">
           <a
             href={site.phone.href}
-            className="hidden text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-ice/70 transition-colors hover:text-ice lg:inline"
+            className="hidden font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ice/70 transition-colors hover:text-ember lg:inline"
           >
             {site.phone.display}
           </a>

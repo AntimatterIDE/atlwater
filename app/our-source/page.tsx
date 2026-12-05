@@ -1,12 +1,9 @@
 import Image from "next/image";
 import { Button } from "@/components/brand/Button";
-import { Waterline } from "@/components/brand/Waterline";
-import { SourceReveal } from "@/components/motion/SourceReveal";
+import { PageHeader } from "@/components/brand/PageHeader";
+import { SpecPanel } from "@/components/brand/SpecPanel";
 import { site } from "@/content/site";
-import {
-  breadcrumbJsonLd,
-  jsonLdScript,
-} from "@/lib/seo/json-ld";
+import { breadcrumbJsonLd, jsonLdScript } from "@/lib/seo/json-ld";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createPageMetadata({
@@ -31,26 +28,27 @@ export default function OurSourcePage() {
         }}
       />
 
-      <section className="border-b border-ink/10 bg-ink text-ice">
-        <div className="container-site section-y max-w-4xl">
-          <p className="kicker">Our Source</p>
-          <h1 className="mt-6 font-display text-[clamp(3rem,7vw,5.5rem)] leading-[0.92]">
-            Origin with
-            <span className="block text-ember">clarity</span>
-          </h1>
-          <Waterline className="mt-6 !bg-ember" />
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ice/70">
-            {site.name} operates from Chatsworth, Georgia, in North Georgia’s
-            mountain foothills. We present only what we can substantiate about
-            our origin and leave geological storytelling that lacks evidence off
-            this page.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        index="02"
+        label="Our Source"
+        title="The place is real."
+        accent="The claims stay exact."
+      >
+        <p>
+          {site.name} operates from Chatsworth, Georgia, in North Georgia’s
+          mountain foothills. We present only what we can substantiate about
+          our origin and leave geological storytelling that lacks evidence off
+          this page.
+        </p>
+      </PageHeader>
 
-      <section className="section-y bg-ice">
-        <div className="container-site grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
-          <SourceReveal className="relative aspect-[4/5] overflow-hidden bg-mist">
+      <section className="bg-ice">
+        <div className="grid sm:grid-cols-2">
+          <div className="relative order-2 min-h-[70svh] bg-ink sm:min-h-full">
+            <div
+              className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-ember"
+              aria-hidden="true"
+            />
             <Image
               src="/brand/mountains-atmosphere.jpg"
               alt="Atmospheric photograph of layered North Georgia mountain ridges"
@@ -59,37 +57,47 @@ export default function OurSourcePage() {
               sizes="(max-width: 1024px) 100vw, 50vw"
               priority
             />
-          </SourceReveal>
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-ink/80 to-transparent p-5">
+              <p className="max-w-[18rem] font-mono text-[0.62rem] uppercase tracking-[0.18em] text-ice">
+                Regional atmosphere · Not verified source photography
+              </p>
+            </div>
+          </div>
 
-          <div className="space-y-8">
-            <div>
-              <h2 className="font-display text-3xl text-ink">
-                What is established
-              </h2>
-              <ul className="mt-5 space-y-3 text-base leading-relaxed text-ink/75">
-                <li>Company: {site.name}</li>
-                <li>
-                  Location: {site.address.street}, {site.address.city},{" "}
-                  {site.address.region} {site.address.postalCode}
-                </li>
-                <li>Category: natural spring water and bottled-water products</li>
-              </ul>
-            </div>
-            <div>
-              <h2 className="font-display text-3xl text-ink">
-                What we do not claim here
-              </h2>
-              <ul className="mt-5 space-y-3 text-sm leading-relaxed text-ink/55">
-                <li>Aquifer age or subterranean travel time</li>
-                <li>Specific source boundaries or protected acreage figures</li>
-                <li>
-                  That the landscape photograph is a documentary image of the
-                  source property
-                </li>
-                <li>Unverified annual capacity or discharge statistics</li>
-              </ul>
-            </div>
-            <Button href="/business-enquiries">Discuss Your Water Needs</Button>
+          <div className="section-y order-1 space-y-12 px-[var(--gutter)]">
+            <SpecPanel
+              title="Established"
+              rows={[
+                { label: "Company", value: site.name },
+                {
+                  label: "Location",
+                  value: `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`,
+                },
+                {
+                  label: "Category",
+                  value: "Natural spring water and bottled-water products",
+                },
+              ]}
+            />
+            <SpecPanel
+              title="Not claimed"
+              rows={[
+                {
+                  label: "Geology",
+                  value: "Aquifer age or subterranean travel time",
+                },
+                {
+                  label: "Property",
+                  value:
+                    "Source boundaries, protected acreage, or that this photograph documents the source",
+                },
+                {
+                  label: "Capacity",
+                  value: "Unverified annual volume or discharge statistics",
+                },
+              ]}
+            />
+            <Button href="/business-enquiries">Discuss fit</Button>
           </div>
         </div>
       </section>

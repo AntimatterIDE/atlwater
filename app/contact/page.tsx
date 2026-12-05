@@ -1,9 +1,8 @@
 import { Button } from "@/components/brand/Button";
+import { PageHeader } from "@/components/brand/PageHeader";
+import { SpecPanel } from "@/components/brand/SpecPanel";
 import { formatAddressLines, site } from "@/content/site";
-import {
-  breadcrumbJsonLd,
-  jsonLdScript,
-} from "@/lib/seo/json-ld";
+import { breadcrumbJsonLd, jsonLdScript } from "@/lib/seo/json-ld";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createPageMetadata({
@@ -30,47 +29,41 @@ export default function ContactPage() {
         }}
       />
 
-      <section className="border-b border-ink/10 bg-ink text-ice">
-        <div className="container-site section-y max-w-4xl">
-          <p className="kicker">Contact</p>
-          <h1 className="mt-6 font-display text-[clamp(2.8rem,6vw,5rem)] leading-[0.92]">
-            Reach the
-            <span className="block text-ember">team</span>
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ice/70">
-            For commercial conversations, use the business enquiry form or call
-            us. We do not publish unverified opening hours or visitor-center
-            access on this page.
-          </p>
-          <div className="mt-8">
-            <Button href="/business-enquiries" variant="inverse">
-              Discuss fit
-            </Button>
-          </div>
+      <PageHeader
+        index="08"
+        label="Contact"
+        title="Call, or"
+        accent="discuss fit."
+      >
+        <p>
+          For commercial conversations, use the business enquiry form or call
+          us. We do not publish unverified opening hours or visitor-center
+          access on this page.
+        </p>
+        <div className="pt-2">
+          <Button href="/business-enquiries" variant="inverse">
+            Discuss fit
+          </Button>
         </div>
-      </section>
+      </PageHeader>
 
       <section className="section-y bg-ice">
-        <div className="container-site">
-          <address className="max-w-xl space-y-4 border border-ink/10 bg-paper p-8 not-italic sm:p-10">
-            <h2 className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-ember">
-              {site.name}
-            </h2>
-            {address.map((line) => (
-              <p key={line} className="text-lg text-ink">
-                {line}
-              </p>
-            ))}
-            <p className="pt-2 text-lg text-ink">
-              Phone:{" "}
-              <a className="font-semibold text-ink underline" href={site.phone.href}>
-                {site.phone.display}
-              </a>
-            </p>
-            <p className="text-lg text-ink">
-              {site.fax.label}: {site.fax.display}
-            </p>
-          </address>
+        <div className="container-site max-w-3xl">
+          <SpecPanel
+            title={site.name}
+            rows={[
+              { label: "Address", value: address.join(", ") },
+              {
+                label: "Phone",
+                value: (
+                  <a className="underline underline-offset-4" href={site.phone.href}>
+                    {site.phone.display}
+                  </a>
+                ),
+              },
+              { label: "Fax", value: `${site.fax.label} ${site.fax.display}` },
+            ]}
+          />
         </div>
       </section>
     </main>

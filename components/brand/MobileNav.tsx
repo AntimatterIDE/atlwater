@@ -58,7 +58,7 @@ export function MobileNav({ items }: MobileNavProps) {
       <button
         ref={triggerRef}
         type="button"
-        className="inline-flex h-11 min-w-11 items-center justify-center border border-ice/25 px-3 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-ice"
+        className="inline-flex h-11 min-w-11 items-center justify-center border border-ice/25 px-3 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-ice"
         aria-expanded={open}
         aria-controls="mobile-nav-dialog"
         onClick={() => setOpen(true)}
@@ -84,7 +84,7 @@ export function MobileNav({ items }: MobileNavProps) {
           </h2>
           <button
             type="button"
-            className="inline-flex h-11 min-w-11 items-center justify-center border border-white/20 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-ice"
+            className="inline-flex h-11 min-w-11 items-center justify-center border border-white/20 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-ice"
             onClick={() => setOpen(false)}
           >
             Close
@@ -92,18 +92,23 @@ export function MobileNav({ items }: MobileNavProps) {
         </div>
 
         <nav className="flex flex-1 flex-col gap-1 px-5 py-8" aria-label="Mobile">
-          {items.map((item) => (
+          {items.map((item, index) => (
             <Link
               key={item.href}
               href={item.href}
-              className="border-b border-white/10 px-1 py-4 font-display text-3xl text-ice"
+              className="flex items-baseline justify-between gap-4 border-b border-white/10 px-1 py-4 text-ice"
             >
-              {item.label}
+              <span className="font-display text-3xl tracking-[-0.03em]">
+                {item.label}
+              </span>
+              <span className="kicker">
+                {String(index + 1).padStart(2, "0")}
+              </span>
             </Link>
           ))}
           <a
             href={site.phone.href}
-            className="mt-6 px-1 text-sm font-semibold uppercase tracking-[0.16em] text-ice/80"
+            className="mt-6 px-1 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-ice/80"
           >
             Call {site.phone.display}
           </a>

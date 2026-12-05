@@ -10,6 +10,7 @@ type SpecPanelProps = {
   rows: SpecRow[];
   footnote?: string;
   className?: string;
+  tone?: "ink" | "ice";
 };
 
 export function SpecPanel({
@@ -17,31 +18,37 @@ export function SpecPanel({
   rows,
   footnote,
   className = "",
+  tone = "ink",
 }: SpecPanelProps) {
+  const line = tone === "ice" ? "border-white/15" : "border-ink/12";
+  const label = tone === "ice" ? "text-ice/45" : "text-ink/45";
+  const value = tone === "ice" ? "text-ice" : "text-ink";
+  const note = tone === "ice" ? "text-ice/55" : "text-ink/55";
+
   return (
-    <div className={`border-l-2 border-ember bg-ice/80 pl-6 ${className}`}>
-      {title ? (
-        <h3 className="mb-5 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-ember">
-          {title}
-        </h3>
-      ) : null}
-      <dl className="space-y-5">
+    <div className={className}>
+      {title ? <p className="kicker">{title}</p> : null}
+      <dl className={title ? `mt-5 border-t ${line}` : `border-t ${line}`}>
         {rows.map((row) => (
           <div
             key={row.label}
-            className="grid gap-1 border-b border-ink/8 pb-4 last:border-b-0 last:pb-0 sm:grid-cols-[11rem_1fr] sm:gap-6"
+            className={`grid gap-2 border-b py-5 sm:grid-cols-[11rem_1fr] sm:items-baseline sm:gap-8 ${line}`}
           >
-            <dt className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-ink/45">
+            <dt
+              className={`font-mono text-[0.62rem] uppercase tracking-[0.2em] ${label}`}
+            >
               {row.label}
             </dt>
-            <dd className="font-mono text-sm leading-relaxed text-ink">
+            <dd className={`text-base font-medium leading-snug ${value}`}>
               {row.value}
             </dd>
           </div>
         ))}
       </dl>
       {footnote ? (
-        <p className="mt-5 text-xs leading-relaxed text-ink/50">{footnote}</p>
+        <p className={`border-b py-5 text-sm leading-relaxed ${line} ${note}`}>
+          {footnote}
+        </p>
       ) : null}
     </div>
   );

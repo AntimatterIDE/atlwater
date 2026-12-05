@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SectionIntro } from "@/components/brand/SectionIntro";
 
 const pathways = [
   {
@@ -31,19 +32,18 @@ export function BusinessPathways() {
   return (
     <section className="section-y bg-ink text-ice">
       <div className="container-site space-y-12">
-        <div className="max-w-3xl space-y-5">
-          <p className="font-mono text-[0.68rem] uppercase tracking-[0.28em] text-ember">
-            Pathways
-          </p>
-          <h2 className="font-display text-[clamp(2.5rem,5.5vw,4.5rem)] leading-[0.9]">
-            Four ways
-            <span className="block">the conversation starts.</span>
-          </h2>
-          <p className="max-w-xl text-base leading-relaxed text-ice/65 sm:text-lg">
+        <SectionIntro
+          index="04"
+          label="Pathways"
+          title="Four ways"
+          accent="the conversation starts."
+          tone="ice"
+        >
+          <p>
             These pathways route your enquiry. They do not imply that every
             service line is currently offered.
           </p>
-        </div>
+        </SectionIntro>
 
         <div className="grid gap-px bg-white/10 md:grid-cols-2">
           {pathways.map((item) => (
@@ -53,12 +53,12 @@ export function BusinessPathways() {
               className="group bg-ink p-7 transition-colors hover:bg-navy-950 sm:p-9"
             >
               <div className="flex items-baseline justify-between gap-4">
-                <p className="font-mono text-xs text-ember">{item.index}</p>
-                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-ember opacity-0 transition-opacity group-hover:opacity-100">
-                  Start enquiry →
+                <p className="kicker">{item.index}</p>
+                <p className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-ice/70 group-hover:text-ember">
+                  Discuss fit
                 </p>
               </div>
-              <h3 className="mt-6 font-display text-3xl leading-none text-ice transition-colors group-hover:text-ember">
+              <h3 className="mt-6 font-display text-3xl leading-none tracking-[-0.03em] text-ice">
                 {item.title}
               </h3>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-ice/60">

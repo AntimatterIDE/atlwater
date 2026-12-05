@@ -8,7 +8,7 @@ export function SiteFooter() {
   const address = formatAddressLines();
 
   return (
-    <footer className="bg-navy-950 text-ice">
+    <footer className="bg-ink text-ice">
       <div className="container-site grid gap-12 border-b border-white/10 py-16 lg:grid-cols-[1.3fr_1fr_1fr]">
         <div className="space-y-6">
           <Logo tone="light" />
@@ -19,17 +19,18 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="mb-5 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-ember">
-            Explore
-          </h2>
-          <ul className="space-y-3">
-            {items.map((item) => (
-              <li key={item.href}>
+          <h2 className="kicker mb-5">Explore</h2>
+          <ul>
+            {items.map((item, index) => (
+              <li key={item.href} className="border-t border-white/10">
                 <Link
                   href={item.href}
-                  className="text-sm text-ice/75 transition-colors hover:text-ice"
+                  className="flex items-baseline justify-between gap-4 py-3 text-sm text-ice/80 transition-colors hover:text-ice"
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  <span className="font-mono text-[0.62rem] tracking-[0.18em] text-ember">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                 </Link>
               </li>
             ))}
@@ -37,9 +38,7 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="mb-5 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-ember">
-            Contact
-          </h2>
+          <h2 className="kicker mb-5">Contact</h2>
           <address className="space-y-2 text-sm not-italic text-ice/75">
             <p className="text-ice">{site.name}</p>
             {address.map((line) => (

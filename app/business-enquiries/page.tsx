@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { PageHeader } from "@/components/brand/PageHeader";
 import { EnquiryWizard } from "@/components/enquiry/EnquiryWizard";
 import { site } from "@/content/site";
 import {
@@ -47,40 +48,34 @@ export default function BusinessEnquiriesPage({
         }}
       />
 
-      <section className="border-b border-ink/10 bg-ink text-ice">
-        <div className="container-site section-y max-w-4xl">
-          <p className="kicker">Business enquiries</p>
-          <h1 className="mt-6 font-display text-[clamp(2.8rem,6vw,5rem)] leading-[0.92]">
-            Discuss your
-            <span className="block text-ember">water needs</span>
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ice/70">
-            Share requirements for sourcing, distribution interest, retail or
-            hospitality programs, or other business conversations. Submitting an
-            enquiry does not create an order, reserve supply, or approve a
-            distributorship.
-          </p>
-          <div className="mt-6 space-y-2 text-sm text-ice/65">
-            <p>
-              Prefer to talk now?{" "}
-              <a className="font-semibold text-ice underline" href={site.phone.href}>
-                Call {site.phone.display}
-              </a>
-            </p>
-            <p>
-              {site.fax.label}: {site.fax.display}
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        index="04"
+        label="Business enquiries"
+        title="Certainty starts"
+        accent="with a conversation."
+      >
+        <p>
+          Share requirements for sourcing, distribution interest, retail or
+          hospitality programs, or other business conversations. Submitting an
+          enquiry does not create an order, reserve supply, or approve a
+          distributorship.
+        </p>
+        <p className="text-sm text-ice/65">
+          Prefer to talk now?{" "}
+          <a className="text-ice underline underline-offset-4" href={site.phone.href}>
+            Call {site.phone.display}
+          </a>
+          . {site.fax.label}: {site.fax.display}
+        </p>
+      </PageHeader>
 
       <section className="section-y bg-ice">
         <div className="container-site max-w-3xl">
           <Suspense
             fallback={
-              <div className="border border-ink/10 bg-paper p-8 text-sm text-ink/55">
-                Loading enquiry form…
-              </div>
+              <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-ink/45">
+                Loading enquiry form
+              </p>
             }
           >
             <EnquiryForm searchParams={searchParams} />

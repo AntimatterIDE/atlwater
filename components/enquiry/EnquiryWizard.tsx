@@ -62,11 +62,15 @@ export function EnquiryWizard({ initialIntention }: Props) {
   const [statusTone, setStatusTone] = useState<"ok" | "error" | null>(null);
   const [pending, startTransition] = useTransition();
 
-  const progressLabel = useMemo(() => {
-    if (step === 1) return "Step 1 of 3 · Intention";
-    if (step === 2) return "Step 2 of 3 · Requirements";
-    return "Step 3 of 3 · Contact & review";
-  }, [step]);
+  const steps = useMemo(
+    () =>
+      [
+        { id: 1 as const, index: "01", label: "Intention" },
+        { id: 2 as const, index: "02", label: "Requirements" },
+        { id: 3 as const, index: "03", label: "Contact" },
+      ],
+    [],
+  );
 
   function update<K extends keyof EnquiryInput>(key: K, value: EnquiryInput[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -130,13 +134,26 @@ export function EnquiryWizard({ initialIntention }: Props) {
   }
 
   return (
-    <div className="border border-ink/10 bg-paper p-6 shadow-[0_24px_80px_rgba(7,11,18,0.06)] sm:p-10">
-      <div className="mb-8 flex items-center justify-between gap-4">
-        <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-ember">
-          {progressLabel}
-        </p>
-        <p className="text-xs text-ink/45">Fields marked * are required</p>
-      </div>
+    <div>
+      <ol className="mb-10 grid grid-cols-3 border-y border-ink/12">
+        {steps.map((item) => (
+          <li key={item.id} className="py-4 pr-4">
+            <p className={item.id === step ? "kicker" : "kicker !text-ink/35"}>
+              {item.index}
+            </p>
+            <p
+              className={`mt-2 text-sm font-medium ${
+                item.id === step ? "text-ink" : "text-ink/40"
+              }`}
+            >
+              {item.label}
+            </p>
+          </li>
+        ))}
+      </ol>
+      <p className="mb-8 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-ink/45">
+        Fields marked * are required
+      </p>
 
       <form className="space-y-6" onSubmit={onSubmit} noValidate>
         <input
@@ -152,41 +169,49 @@ export function EnquiryWizard({ initialIntention }: Props) {
 
         {step === 1 ? (
           <fieldset className="space-y-4">
-            <legend className="text-lg font-semibold text-ink">
+            <legend className="font-display text-3xl tracking-[-0.03em] text-ink">
               What brings you here?
             </legend>
-            <div className="grid gap-3">
-              {enquiryIntentions.map((intention) => (
-                <label
-                  key={intention}
-                  className={`flex cursor-pointer items-start gap-3 border px-4 py-3 ${
-                    form.intention === intention
-                      ? "border-ink bg-ice"
-                      : "border-ink/10"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="intention"
-                    value={intention}
-                    checked={form.intention === intention}
-                    onChange={() => update("intention", intention)}
-                    className="mt-1"
-                  />
-                  <span>
-                    <span className="block font-medium text-ink">
-                      {intentionLabels[intention]}
+            <div className="grid gap-px bg-ink/10">
+              {enquiryIntentions.map((intention, index) => {
+                const selected = form.intention === intention;
+                return (
+                  <label
+                    key={intention}
+                    className={`flex cursor-pointer items-center justify-between gap-4 px-4 py-4 ${
+                      selected ? "bg-ink text-ice" : "bg-paper text-ink"
+                    }`}
+                  >
+                    <span className="flex items-center gap-4">
+                      <span
+                        className={`font-mono text-[0.62rem] uppercase tracking-[0.2em] ${
+                          selected ? "text-ember" : "text-ink/40"
+                        }`}
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="font-medium">
+                        {intentionLabels[intention]}
+                      </span>
                     </span>
-                  </span>
-                </label>
-              ))}
+                    <input
+                      type="radio"
+                      name="intention"
+                      value={intention}
+                      checked={selected}
+                      onChange={() => update("intention", intention)}
+                      className="accent-ember"
+                    />
+                  </label>
+                );
+              })}
             </div>
           </fieldset>
         ) : null}
 
         {step === 2 ? (
           <fieldset className="space-y-4">
-            <legend className="text-lg font-semibold text-ink">
+            <legend className="font-display text-3xl tracking-[-0.03em] text-ink">
               Business requirements
             </legend>
 
@@ -300,21 +325,27 @@ export function EnquiryWizard({ initialIntention }: Props) {
 
         {step === 3 ? (
           <fieldset className="space-y-4">
-            <legend className="text-lg font-semibold text-ink">
-              Contact & review
+            <legend className="font-display text-3xl tracking-[-0.03em] text-ink">
+              Contact and review
             </legend>
 
-            <div className="rounded-[var(--radius-control)] border border-ink/10 bg-ice p-4 text-sm text-ink/80">
-              <p>
-                <strong>Intention:</strong> {intentionLabels[form.intention]}
-              </p>
-              <p className="mt-1">
-                <strong>Region:</strong> {form.destinationRegion || "—"}
-              </p>
-              <p className="mt-1">
-                <strong>Requirements:</strong> {form.requirements || "—"}
-              </p>
-            </div>
+            <dl className="border-t border-ink/12">
+              {[
+                ["Intention", intentionLabels[form.intention]],
+                ["Region", form.destinationRegion || "—"],
+                ["Requirements", form.requirements || "—"],
+              ].map(([label, value]) => (
+                <div
+                  key={label}
+                  className="grid gap-2 border-b border-ink/12 py-4 sm:grid-cols-[11rem_1fr]"
+                >
+                  <dt className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-ink/45">
+                    {label}
+                  </dt>
+                  <dd className="text-sm font-medium text-ink">{value}</dd>
+                </div>
+              ))}
+            </dl>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Company *" error={fieldErrors.company?.[0]}>
@@ -380,7 +411,7 @@ export function EnquiryWizard({ initialIntention }: Props) {
             role="status"
             className={`rounded-[var(--radius-control)] border px-4 py-3 text-sm ${
               statusTone === "ok"
-                ? "border-mineral/40 bg-ice text-ink"
+                ? "border-ink/15 bg-paper text-ink"
                 : "border-danger/40 bg-white text-danger"
             }`}
           >
@@ -435,7 +466,9 @@ function Field({
 }) {
   return (
     <label className="block space-y-2 text-sm">
-      <span className="font-medium text-ink">{label}</span>
+      <span className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-ink/55">
+        {label}
+      </span>
       {children}
       {error ? <span className="block text-xs text-danger">{error}</span> : null}
     </label>
