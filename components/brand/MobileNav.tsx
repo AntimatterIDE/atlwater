@@ -52,7 +52,7 @@ export function MobileNav({ items }: MobileNavProps) {
       <button
         ref={triggerRef}
         type="button"
-        className="inline-flex h-11 min-w-11 items-center justify-center border border-ink/15 px-3 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-ink"
+        className="inline-flex h-11 min-w-11 items-center justify-center border border-ice/25 px-3 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-ice"
         aria-expanded={open}
         aria-controls="mobile-nav-dialog"
         onClick={() => setOpen(true)}

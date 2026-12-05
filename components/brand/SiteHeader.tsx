@@ -9,7 +9,7 @@ export function SiteHeader() {
   const items = getPrimaryNavItems();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/10 bg-ice/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-ink/90 backdrop-blur-xl">
       <div className="container-site grid h-[4.25rem] grid-cols-[1fr_auto_1fr] items-center gap-3 sm:h-[4.75rem]">
         <div className="flex items-center gap-2 justify-self-start">
           <MobileNav items={items} />
@@ -21,7 +21,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-ink/70 transition-colors hover:text-ink"
+                className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-ice/65 transition-colors hover:text-ice"
               >
                 {item.label}
               </Link>
@@ -29,16 +29,20 @@ export function SiteHeader() {
           </nav>
         </div>
 
-        <Logo priority className="justify-self-center" />
+        <Logo priority tone="light" className="justify-self-center" />
 
         <div className="flex items-center justify-end gap-3 justify-self-end">
           <a
             href={site.phone.href}
-            className="hidden text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-mineral transition-colors hover:text-ink lg:inline"
+            className="hidden text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-aqua transition-colors hover:text-ice lg:inline"
           >
             {site.phone.display}
           </a>
-          <Button href="/business-enquiries" className="hidden sm:inline-flex">
+          <Button
+            href="/business-enquiries"
+            variant="inverse"
+            className="hidden sm:inline-flex"
+          >
             Discuss Needs
           </Button>
         </div>
