@@ -11,15 +11,12 @@ export function QualitySection() {
       <div className="grid lg:grid-cols-2">
         <Reveal className="section-y px-[var(--gutter)]">
           <SectionIntro
-            index="05"
             label="Quality"
-            title="Evidence when it is"
-            accent="ready to publish"
+            title="Evidence when it is ready to publish."
           >
             <p>
-              At North Georgia Natural Springs, our mission is to provide
-              high-quality bottled water products while promoting sustainability
-              and environmental responsibility.
+              Our mission is high-quality bottled water with environmental
+              responsibility — stated as mission, not as proof of certifications.
             </p>
             <p className="text-sm leading-relaxed text-ink/50">
               {qualityPageCopy.missionNote}
@@ -31,12 +28,10 @@ export function QualitySection() {
           delay={0.08}
           className="relative border-t border-ink/10 bg-ink text-ice lg:border-t-0 lg:border-l lg:border-white/10"
         >
-          <div
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-ember"
-            aria-hidden="true"
-          />
           <div className="section-y px-[var(--gutter)]">
-            <p className="kicker">What we can show today</p>
+            <p className="font-mono text-[0.68rem] uppercase tracking-[0.28em] text-aqua">
+              What we can show today
+            </p>
             <p className="mt-6 max-w-md font-display text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.05] tracking-[-0.03em] text-ice">
               {hasDocs
                 ? "Approved quality documents are on the record."

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 type SectionIntroProps = {
-  index: string;
+  index?: string;
   label: string;
   title: string;
   accent?: string;
@@ -21,17 +21,26 @@ export function SectionIntro({
 }: SectionIntroProps) {
   const titleColor = tone === "ice" ? "text-ice" : "text-ink";
   const bodyColor = tone === "ice" ? "text-ice/70" : "text-ink/72";
+  const labelColor = tone === "ice" ? "text-aqua" : "text-mineral";
 
   return (
     <div className="max-w-3xl">
-      <p className="kicker">
-        {index} — {label}
+      <p
+        className={`font-mono text-[0.68rem] font-medium uppercase tracking-[0.28em] ${labelColor}`}
+      >
+        {index ? `${index} — ${label}` : label}
       </p>
       <Tag
         className={`mt-5 font-display text-[clamp(2.6rem,5.2vw,4.6rem)] leading-[0.88] tracking-[-0.045em] ${titleColor}`}
       >
         {title}
-        {accent ? <span className="block text-ember">{accent}</span> : null}
+        {accent ? (
+          <span
+            className={`block ${tone === "ice" ? "text-ice/55" : "text-ink/45"}`}
+          >
+            {accent}
+          </span>
+        ) : null}
       </Tag>
       {children ? (
         <div

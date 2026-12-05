@@ -36,7 +36,6 @@ export function WaterSection() {
       <div className="grid lg:grid-cols-2">
         <Reveal className="section-y px-[var(--gutter)]">
           <SectionIntro
-            index="03"
             label="Our Water"
             title="Clear water."
             accent="Clear facts."
@@ -74,9 +73,7 @@ export function WaterSection() {
                 <div
                   key={item.label}
                   className={
-                    i > 0
-                      ? "sm:border-l sm:border-ink/10 sm:pl-5"
-                      : undefined
+                    i > 0 ? "sm:border-l sm:border-ink/10 sm:pl-5" : undefined
                   }
                 >
                   <dt className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-mineral">

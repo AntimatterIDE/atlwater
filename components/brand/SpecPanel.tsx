@@ -27,7 +27,11 @@ export function SpecPanel({
 
   return (
     <div className={className}>
-      {title ? <p className="kicker">{title}</p> : null}
+      {title ? (
+        <p className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.28em] text-mineral">
+          {title}
+        </p>
+      ) : null}
       <dl className={title ? `mt-5 border-t ${line}` : `border-t ${line}`}>
         {rows.map((row) => (
           <div

@@ -11,7 +11,13 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
-import { useReducedMotion } from "motion/react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "motion/react";
 
 const BottleCanvas = dynamic(
   () =>
@@ -87,7 +93,13 @@ function getWebGLSnapshot() {
   return supportsWebGL();
 }
 
-export function BottleStage({ layout = "stage" }: { layout?: "stage" | "plate" }) {
+const springConfig = { stiffness: 120, damping: 18, mass: 0.6 };
+
+export function BottleStage({
+  layout = "stage",
+}: {
+  layout?: "stage" | "plate";
+}) {
   const reduceMotion = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
   const pointer = useRef({ x: 0, y: 0 });
@@ -98,7 +110,15 @@ export function BottleStage({ layout = "stage" }: { layout?: "stage" | "plate" }
   const [failed, setFailed] = useState(false);
   const [inView, setInView] = useState(true);
   const [mode, setMode] = useState<"photo" | "spin">("photo");
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const springX = useSpring(rawX, springConfig);
+  const springY = useSpring(rawY, springConfig);
+  const rotateX = useTransform(springY, [-1, 1], [10, -10]);
+  const rotateY = useTransform(springX, [-1, 1], [-14, 14]);
+  const shiftX = useTransform(springX, [-1, 1], [-18, 18]);
+  const shiftY = useTransform(springY, [-1, 1], [-10, 10]);
 
   const mounted = useSyncExternalStore(
     () => () => {},
@@ -151,21 +171,53 @@ export function BottleStage({ layout = "stage" }: { layout?: "stage" | "plate" }
     return () => observer.disconnect();
   }, []);
 
-  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (!rootRef.current || reduceMotion) return;
+  // Plate hero: track the whole window so the bottle moves even under copy.
+  useEffect(() => {
+    if (layout !== "plate" || reduceMotion) return;
+
+    const onMove = (event: PointerEvent) => {
+      if (!rootRef.current || !inView) return;
+      const rect = rootRef.current.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      const y = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+      const clampedX = Math.max(-1, Math.min(1, x));
+      const clampedY = Math.max(-1, Math.min(1, y));
+      pointer.current = { x: clampedX, y: clampedY };
+      rawX.set(clampedX);
+      rawY.set(clampedY);
+    };
+
+    const onLeave = () => {
+      pointer.current = { x: 0, y: 0 };
+      rawX.set(0);
+      rawY.set(0);
+    };
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("blur", onLeave);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("blur", onLeave);
+    };
+  }, [layout, reduceMotion, inView, rawX, rawY]);
+
+  const setPointerFromEvent = (event: {
+    clientX: number;
+    clientY: number;
+  }) => {
+    if (!rootRef.current || reduceMotion || layout === "plate") return;
     const rect = rootRef.current.getBoundingClientRect();
     const x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
     const y = ((event.clientY - rect.top) / rect.height) * 2 - 1;
     const clampedX = Math.max(-1, Math.min(1, x));
     const clampedY = Math.max(-1, Math.min(1, y));
     pointer.current = { x: clampedX, y: clampedY };
+    rawX.set(clampedX);
+    rawY.set(clampedY);
+  };
 
-    if (mode === "photo") {
-      setTilt({
-        x: clampedY * -6,
-        y: clampedX * 8,
-      });
-    }
+  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    setPointerFromEvent(event);
 
     if (dragging.current) {
       const delta = event.clientX - lastX.current;
@@ -178,12 +230,14 @@ export function BottleStage({ layout = "stage" }: { layout?: "stage" | "plate" }
   const resetOrientation = () => {
     dragYaw.current = 0;
     pointer.current = { x: 0, y: 0 };
-    setTilt({ x: 0, y: 0 });
+    rawX.set(0);
+    rawY.set(0);
   };
 
   const active =
     inView && tabVisible && mode === "spin" && stageState !== "error";
   const showCanvas = allow3d && mode === "spin";
+  const livePhoto = mode === "photo" && !reduceMotion;
 
   return (
     <div
@@ -195,10 +249,11 @@ export function BottleStage({ layout = "stage" }: { layout?: "stage" | "plate" }
       }
       onPointerMove={onPointerMove}
       onPointerDown={(event) => {
-        if (mode !== "spin") return;
-        dragging.current = true;
-        lastX.current = event.clientX;
-        rootRef.current?.setPointerCapture(event.pointerId);
+        if (mode === "spin") {
+          dragging.current = true;
+          lastX.current = event.clientX;
+          rootRef.current?.setPointerCapture(event.pointerId);
+        }
       }}
       onPointerUp={(event) => {
         dragging.current = false;
@@ -208,44 +263,59 @@ export function BottleStage({ layout = "stage" }: { layout?: "stage" | "plate" }
         dragging.current = false;
         if (!reduceMotion) {
           pointer.current = { x: 0, y: 0 };
-          if (mode === "photo") setTilt({ x: 0, y: 0 });
+          rawX.set(0);
+          rawY.set(0);
         }
       }}
       role="img"
       aria-label="North Georgia Natural Springs water bottle product visualization"
     >
-      {/* Photoreal packshot — primary product presence (Teazy craft) */}
       <div
         className={`absolute inset-0 flex items-center justify-center transition-opacity duration-700 ${
           mode === "spin" && stageState === "ready" ? "opacity-0" : "opacity-100"
         }`}
-        style={{ perspective: "1200px" }}
+        style={{ perspective: "1400px" }}
       >
-        <div
-          className={`h-full w-full ${
+        <motion.div
+          className={`relative flex h-full w-full items-center justify-center ${
             layout === "plate" ? "" : "bottle-packshot"
-          } ${reduceMotion ? "" : "bottle-float"}`}
-          style={{
-            transform:
-              reduceMotion || layout === "plate"
-                ? undefined
-                : `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-            transformStyle: "preserve-3d",
-          }}
+          }`}
+          animate={livePhoto ? { y: [0, -18, 0] } : undefined}
+          transition={
+            livePhoto
+              ? { duration: 4.6, repeat: Infinity, ease: "easeInOut" }
+              : undefined
+          }
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/posters/bottle-hero.jpg"
-            alt=""
-            className={
-              layout === "plate"
-                ? "h-full w-full object-contain object-center"
-                : "h-full w-full object-contain"
+          <motion.div
+            className="flex h-full w-full items-center justify-center will-change-transform"
+            style={
+              livePhoto
+                ? {
+                    rotateX,
+                    rotateY,
+                    x: shiftX,
+                    y: shiftY,
+                    transformStyle: "preserve-3d",
+                    transformPerspective: 1400,
+                  }
+                : undefined
             }
-            decoding="async"
-            draggable={false}
-          />
-        </div>
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/posters/bottle-hero.jpg"
+              alt=""
+              className={
+                layout === "plate"
+                  ? "h-full w-full object-contain object-center drop-shadow-[0_30px_60px_rgba(0,0,0,0.45)]"
+                  : "h-full w-full object-contain"
+              }
+              decoding="async"
+              draggable={false}
+            />
+          </motion.div>
+        </motion.div>
       </div>
 
       {showCanvas ? (
@@ -273,7 +343,9 @@ export function BottleStage({ layout = "stage" }: { layout?: "stage" | "plate" }
         </p>
       ) : null}
 
-      <div className={`absolute bottom-3 right-3 flex gap-2 ${layout === "plate" ? "hidden" : ""}`}>
+      <div
+        className={`absolute bottom-3 right-3 flex gap-2 ${layout === "plate" ? "hidden" : ""}`}
+      >
         {allow3d ? (
           <button
             type="button"
