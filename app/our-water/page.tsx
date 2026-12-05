@@ -76,16 +76,14 @@ export default function OurWaterPage() {
             </div>
           </div>
 
-          <div className="relative min-h-[70svh] border-t border-ink/10 bg-navy-950 sm:min-h-full sm:border-t-0 sm:border-l sm:border-ink/10">
+          <div className="relative min-h-[70svh] border-t border-ink/10 bg-ice sm:min-h-full sm:border-t-0 sm:border-l sm:border-ink/10">
             <div
-              className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-ember"
+              className="pointer-events-none absolute inset-0 product-stage opacity-80"
               aria-hidden="true"
             />
-            <div
-              className="pointer-events-none absolute inset-0 bottle-glow"
-              aria-hidden="true"
-            />
-            <BottleStage layout="plate" />
+            <div className="absolute inset-0 px-8 py-10">
+              <BottleStage layout="plate" />
+            </div>
           </div>
         </div>
       </section>

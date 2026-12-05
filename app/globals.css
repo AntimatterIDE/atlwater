@@ -177,6 +177,26 @@ body {
     );
 }
 
+.product-stage {
+  background:
+    radial-gradient(
+      ellipse 55% 70% at 72% 45%,
+      color-mix(in srgb, var(--aqua) 16%, white),
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 40% 50% at 18% 20%,
+      color-mix(in srgb, var(--mist) 80%, white),
+      transparent 70%
+    ),
+    linear-gradient(
+      180deg,
+      var(--ice) 0%,
+      color-mix(in srgb, var(--mist) 55%, white) 55%,
+      var(--ice) 100%
+    );
+}
+
 .mineral-rule {
   background: linear-gradient(
     90deg,

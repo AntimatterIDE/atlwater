@@ -288,7 +288,7 @@ export function BottleStage({
           }
         >
           <motion.div
-            className="flex h-full w-full items-center justify-center will-change-transform"
+            className="relative flex h-full w-full items-center justify-center will-change-transform"
             style={
               livePhoto
                 ? {
@@ -302,17 +302,33 @@ export function BottleStage({
                 : undefined
             }
           >
+            {layout === "plate" ? (
+              <div
+                className="pointer-events-none absolute bottom-[4%] left-1/2 h-[8%] w-[42%] -translate-x-1/2 rounded-[100%] bg-ink/25 blur-2xl"
+                aria-hidden="true"
+              />
+            ) : null}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/posters/bottle-hero.jpg"
+              src={
+                layout === "plate"
+                  ? "/posters/bottle-cutout.webp"
+                  : "/posters/bottle-hero.jpg"
+              }
               alt=""
               className={
                 layout === "plate"
-                  ? "h-full w-full object-contain object-center drop-shadow-[0_30px_60px_rgba(0,0,0,0.45)]"
+                  ? "relative z-[1] h-full w-full object-contain object-center drop-shadow-[0_28px_50px_rgba(7,11,18,0.28)]"
                   : "h-full w-full object-contain"
               }
               decoding="async"
               draggable={false}
+              onError={(event) => {
+                const el = event.currentTarget;
+                if (el.src.includes("bottle-cutout")) {
+                  el.src = "/posters/bottle-hero.jpg";
+                }
+              }}
             />
           </motion.div>
         </motion.div>
