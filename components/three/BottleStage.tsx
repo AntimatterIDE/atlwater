@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import {
   Component,
   useCallback,
@@ -189,15 +188,14 @@ export function BottleStage() {
       role="img"
       aria-label="Provisional three-dimensional rendering of a North Georgia Natural Springs water bottle"
     >
-      <Image
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
         src="/posters/bottle-poster.svg"
         alt=""
-        fill
-        priority
-        className={`object-cover transition-opacity duration-700 ${
+        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
           stageState === "ready" ? "opacity-0" : "opacity-100"
         }`}
-        sizes="(max-width: 1024px) 90vw, 420px"
+        decoding="async"
       />
 
       {showCanvas ? (
