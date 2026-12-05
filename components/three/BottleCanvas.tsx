@@ -2,6 +2,7 @@
 
 import { Canvas, useThree } from "@react-three/fiber";
 import { useEffect } from "react";
+import * as THREE from "three";
 import { Scene } from "@/components/three/Scene";
 
 type BottleCanvasProps = {
@@ -17,7 +18,8 @@ function ReadySignal({ onReady }: { onReady: () => void }) {
   const { gl } = useThree();
 
   useEffect(() => {
-    const id = window.setTimeout(onReady, 120);
+    // Let first Environment + transmission frames settle before reveal
+    const id = window.setTimeout(onReady, 420);
     const onContextLost = (event: Event) => {
       event.preventDefault();
     };
@@ -42,16 +44,21 @@ export function BottleCanvas({
   return (
     <Canvas
       className="absolute inset-0"
-      dpr={[1, mobileTier ? 1.25 : 1.5]}
-      camera={{ position: [0.55, 0.35, 3.2], fov: 32 }}
+      dpr={[1, mobileTier ? 1.5 : 2]}
+      shadows={!mobileTier}
+      camera={{ position: [0.72, 0.28, 3.05], fov: 28, near: 0.1, far: 40 }}
       gl={{
-        antialias: !mobileTier,
+        antialias: true,
         alpha: true,
-        powerPreference: "default",
+        powerPreference: mobileTier ? "default" : "high-performance",
       }}
       frameloop={active ? "always" : "never"}
-      onCreated={({ gl }) => {
+      onCreated={({ gl, camera }) => {
+        gl.toneMapping = THREE.ACESFilmicToneMapping;
+        gl.toneMappingExposure = 1.08;
+        gl.outputColorSpace = THREE.SRGBColorSpace;
         gl.setClearColor("#000000", 0);
+        camera.lookAt(0, 0.15, 0);
       }}
       aria-hidden="true"
     >

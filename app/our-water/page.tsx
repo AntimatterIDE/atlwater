@@ -79,7 +79,7 @@ export default function OurWaterPage() {
         </div>
 
         <div className="flex justify-center lg:justify-end">
-          <div className="stage-orb w-full max-w-md space-y-3">
+          <div className="stage-orb stage-orb--light w-full max-w-md space-y-3">
             <BottleStage />
             <p className="text-xs leading-relaxed text-ink/50">
               3D packaging shown is a provisional development visualization. It
