@@ -49,7 +49,7 @@ export default function BusinessEnquiriesPage({
 
       <section className="border-b border-ink/10 bg-ink text-ice">
         <div className="container-site section-y max-w-4xl">
-          <p className="eyebrow !text-aqua">Business enquiries</p>
+          <p className="kicker">Business enquiries</p>
           <h1 className="mt-6 font-display text-[clamp(2.8rem,6vw,5rem)] leading-[0.92]">
             Discuss your
             <span className="block text-ember">water needs</span>
@@ -63,7 +63,7 @@ export default function BusinessEnquiriesPage({
           <div className="mt-6 space-y-2 text-sm text-ice/65">
             <p>
               Prefer to talk now?{" "}
-              <a className="font-semibold text-aqua underline" href={site.phone.href}>
+              <a className="font-semibold text-ice underline" href={site.phone.href}>
                 Call {site.phone.display}
               </a>
             </p>

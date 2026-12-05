@@ -12,7 +12,7 @@ export function QualitySection() {
           <p className="eyebrow">Quality & responsibility</p>
           <h2 className="font-display text-[clamp(2.3rem,4.5vw,3.8rem)] leading-[0.95] text-ink">
             Evidence when it is
-            <span className="block text-mineral">ready to publish</span>
+            <span className="block">ready to publish</span>
           </h2>
           <Waterline />
           <p className="measure text-lg leading-relaxed text-ink/75">
@@ -30,7 +30,7 @@ export function QualitySection() {
             className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-ember/20 blur-2xl"
             aria-hidden="true"
           />
-          <h3 className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-aqua">
+          <h3 className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-ember">
             What we can show today
           </h3>
           {hasDocs ? (

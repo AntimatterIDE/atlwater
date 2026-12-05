@@ -80,16 +80,17 @@ export function EnquiryWizard({ initialIntention }: Props) {
       return;
     }
     if (step === 2) {
+      const errors: Record<string, string[]> = {};
       if (form.destinationRegion.trim().length < 2) {
-        setFieldErrors({
-          destinationRegion: ["Destination region is required"],
-        });
-        return;
+        errors.destinationRegion = ["Destination region is required"];
       }
       if (form.requirements.trim().length < 10) {
-        setFieldErrors({
-          requirements: ["Please share a brief description of your needs"],
-        });
+        errors.requirements = [
+          "Please share a brief description of your needs",
+        ];
+      }
+      if (Object.keys(errors).length > 0) {
+        setFieldErrors(errors);
         return;
       }
       setStep(3);

@@ -48,7 +48,7 @@ export function SiteFooter() {
             <p className="pt-2">
               Phone:{" "}
               <a
-                className="text-aqua underline-offset-4 hover:underline"
+                className="text-ice underline-offset-4 hover:text-ember hover:underline"
                 href={site.phone.href}
               >
                 {site.phone.display}

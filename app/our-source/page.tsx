@@ -33,7 +33,7 @@ export default function OurSourcePage() {
 
       <section className="border-b border-ink/10 bg-ink text-ice">
         <div className="container-site section-y max-w-4xl">
-          <p className="eyebrow !text-aqua">Our Source</p>
+          <p className="kicker">Our Source</p>
           <h1 className="mt-6 font-display text-[clamp(3rem,7vw,5.5rem)] leading-[0.92]">
             Origin with
             <span className="block text-ember">clarity</span>

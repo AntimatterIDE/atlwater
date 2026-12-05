@@ -32,10 +32,12 @@ export function BusinessPathways() {
     <section className="section-y bg-ink text-ice">
       <div className="container-site space-y-12">
         <div className="max-w-3xl space-y-5">
-          <p className="eyebrow !text-aqua">Business pathways</p>
-          <h2 className="font-display text-[clamp(2.5rem,5.5vw,4.5rem)] leading-[0.95]">
-            Choose how the
-            <span className="block text-ember">conversation begins</span>
+          <p className="font-mono text-[0.68rem] uppercase tracking-[0.28em] text-ember">
+            Pathways
+          </p>
+          <h2 className="font-display text-[clamp(2.5rem,5.5vw,4.5rem)] leading-[0.9]">
+            Four ways
+            <span className="block">the conversation starts.</span>
           </h2>
           <p className="max-w-xl text-base leading-relaxed text-ice/65 sm:text-lg">
             These pathways route your enquiry. They do not imply that every
@@ -52,11 +54,11 @@ export function BusinessPathways() {
             >
               <div className="flex items-baseline justify-between gap-4">
                 <p className="font-mono text-xs text-ember">{item.index}</p>
-                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-aqua opacity-0 transition-opacity group-hover:opacity-100">
+                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-ember opacity-0 transition-opacity group-hover:opacity-100">
                   Start enquiry →
                 </p>
               </div>
-              <h3 className="mt-6 font-display text-3xl leading-none text-ice transition-colors group-hover:text-aqua">
+              <h3 className="mt-6 font-display text-3xl leading-none text-ice transition-colors group-hover:text-ember">
                 {item.title}
               </h3>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-ice/60">

@@ -12,7 +12,7 @@ export default function PrivacyPage() {
     <main id="main-content">
       <section className="border-b border-ink/10 bg-ink text-ice">
         <div className="container-site section-y max-w-3xl">
-          <p className="eyebrow !text-aqua">Privacy</p>
+          <p className="kicker">Privacy</p>
           <h1 className="mt-6 font-display text-[clamp(2.8rem,6vw,5rem)] leading-[0.92]">
             Privacy policy
           </h1>
@@ -38,7 +38,7 @@ export default function PrivacyPage() {
           </p>
           <p>
             For privacy questions, call{" "}
-            <a className="font-semibold text-mineral underline" href={site.phone.href}>
+            <a className="font-semibold text-ink underline" href={site.phone.href}>
               {site.phone.display}
             </a>
             .

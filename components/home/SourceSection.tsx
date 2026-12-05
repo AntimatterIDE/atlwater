@@ -24,9 +24,9 @@ export function SourceSection() {
 
         <div className="space-y-6">
           <p className="eyebrow">Our Source</p>
-          <h2 className="font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-[0.95] text-ink">
-            Grounded in
-            <span className="block text-mineral">North Georgia</span>
+          <h2 className="font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-[0.92] text-ink">
+            The place is real.
+            <span className="block">The claims stay exact.</span>
           </h2>
           <Waterline />
           <p className="measure text-lg leading-relaxed text-ink/75">

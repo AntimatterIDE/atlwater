@@ -17,7 +17,7 @@ export function createPageMetadata({
     title === site.name ? title : `${title} · ${site.name}`;
 
   return {
-    title: fullTitle,
+    title: { absolute: fullTitle },
     description,
     alternates: {
       canonical: url,

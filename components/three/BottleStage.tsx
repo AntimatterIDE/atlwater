@@ -87,7 +87,7 @@ function getWebGLSnapshot() {
   return supportsWebGL();
 }
 
-export function BottleStage() {
+export function BottleStage({ layout = "stage" }: { layout?: "stage" | "plate" }) {
   const reduceMotion = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
   const pointer = useRef({ x: 0, y: 0 });
@@ -97,6 +97,7 @@ export function BottleStage() {
   const [state, setState] = useState<StageState>("poster");
   const [failed, setFailed] = useState(false);
   const [inView, setInView] = useState(true);
+  const [mounted, setMounted] = useState(false);
   const [mode, setMode] = useState<"photo" | "spin">("photo");
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
@@ -116,7 +117,7 @@ export function BottleStage() {
     () => false,
   );
 
-  const allow3d = !reduceMotion && hasWebGL && !failed;
+  const allow3d = mounted && !reduceMotion && hasWebGL && !failed;
   const stageState: StageState = !allow3d
     ? "error"
     : state === "poster"
@@ -130,6 +131,10 @@ export function BottleStage() {
     setFailed(true);
     setState("error");
     setMode("photo");
+  }, []);
+
+  useEffect(() => {
+    setMounted(true);
   }, []);
 
   useEffect(() => {
@@ -183,7 +188,11 @@ export function BottleStage() {
   return (
     <div
       ref={rootRef}
-      className="relative aspect-[3/4] w-full max-w-md lg:max-w-none"
+      className={
+        layout === "plate"
+          ? "relative h-full min-h-[58svh] w-full md:min-h-0"
+          : "relative aspect-[3/4] w-full max-w-md lg:max-w-none"
+      }
       onPointerMove={onPointerMove}
       onPointerDown={(event) => {
         if (mode !== "spin") return;
@@ -213,13 +222,14 @@ export function BottleStage() {
         style={{ perspective: "1200px" }}
       >
         <div
-          className={`bottle-packshot h-full w-full ${
-            reduceMotion ? "" : "bottle-float"
-          }`}
+          className={`h-full w-full ${
+            layout === "plate" ? "" : "bottle-packshot"
+          } ${reduceMotion || layout === "plate" ? "" : "bottle-float"}`}
           style={{
-            transform: reduceMotion
-              ? undefined
-              : `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+            transform:
+              reduceMotion || layout === "plate"
+                ? undefined
+                : `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
             transformStyle: "preserve-3d",
           }}
         >
@@ -227,7 +237,11 @@ export function BottleStage() {
           <img
             src="/posters/bottle-hero.jpg"
             alt=""
-            className="h-full w-full object-contain"
+            className={
+              layout === "plate"
+                ? "h-full w-full object-contain object-center"
+                : "h-full w-full object-contain"
+            }
             decoding="async"
             draggable={false}
           />
@@ -259,7 +273,7 @@ export function BottleStage() {
         </p>
       ) : null}
 
-      <div className="absolute bottom-3 right-3 flex gap-2">
+      <div className={`absolute bottom-3 right-3 flex gap-2 ${layout === "plate" ? "hidden" : ""}`}>
         {allow3d ? (
           <button
             type="button"

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/brand/Button";
 import { site, type NavItem } from "@/content/site";
@@ -14,6 +15,11 @@ export function MobileNav({ items }: MobileNavProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
+  const pathname = usePathname();
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -91,14 +97,13 @@ export function MobileNav({ items }: MobileNavProps) {
               key={item.href}
               href={item.href}
               className="border-b border-white/10 px-1 py-4 font-display text-3xl text-ice"
-              onClick={() => setOpen(false)}
             >
               {item.label}
             </Link>
           ))}
           <a
             href={site.phone.href}
-            className="mt-6 px-1 text-sm font-semibold uppercase tracking-[0.16em] text-aqua"
+            className="mt-6 px-1 text-sm font-semibold uppercase tracking-[0.16em] text-ice/80"
           >
             Call {site.phone.display}
           </a>
@@ -107,9 +112,8 @@ export function MobileNav({ items }: MobileNavProps) {
               href="/business-enquiries"
               variant="inverse"
               className="w-full"
-              onClick={() => setOpen(false)}
             >
-              Discuss Your Water Needs
+              Discuss fit
             </Button>
           </div>
         </nav>

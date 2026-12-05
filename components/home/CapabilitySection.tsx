@@ -48,7 +48,7 @@ export function CapabilitySection() {
                 key={slot.label}
                 className="border-b border-ink/12 py-8 sm:border-b-0 sm:border-r sm:px-6 sm:py-10 sm:first:pl-0 sm:last:border-r-0 sm:last:pr-0"
               >
-                <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-mineral">
+                <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-ember">
                   {slot.label}
                 </dt>
                 <dd className="mt-4 font-display text-2xl leading-snug text-ink">

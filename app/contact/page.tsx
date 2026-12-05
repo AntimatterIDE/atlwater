@@ -32,7 +32,7 @@ export default function ContactPage() {
 
       <section className="border-b border-ink/10 bg-ink text-ice">
         <div className="container-site section-y max-w-4xl">
-          <p className="eyebrow !text-aqua">Contact</p>
+          <p className="kicker">Contact</p>
           <h1 className="mt-6 font-display text-[clamp(2.8rem,6vw,5rem)] leading-[0.92]">
             Reach the
             <span className="block text-ember">team</span>
@@ -44,7 +44,7 @@ export default function ContactPage() {
           </p>
           <div className="mt-8">
             <Button href="/business-enquiries" variant="inverse">
-              Discuss Your Water Needs
+              Discuss fit
             </Button>
           </div>
         </div>
@@ -63,7 +63,7 @@ export default function ContactPage() {
             ))}
             <p className="pt-2 text-lg text-ink">
               Phone:{" "}
-              <a className="font-semibold text-mineral underline" href={site.phone.href}>
+              <a className="font-semibold text-ink underline" href={site.phone.href}>
                 {site.phone.display}
               </a>
             </p>

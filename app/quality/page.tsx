@@ -36,7 +36,7 @@ export default function QualityPage() {
 
       <section className="border-b border-ink/10 bg-ink text-ice">
         <div className="container-site section-y max-w-3xl">
-          <p className="eyebrow !text-aqua">Quality</p>
+          <p className="kicker">Quality</p>
           <h1 className="mt-6 font-display text-[clamp(2.8rem,6vw,5rem)] leading-[0.92]">
             {qualityPageCopy.title}
           </h1>
@@ -58,19 +58,19 @@ export default function QualityPage() {
                   </p>
                   <dl className="mt-5 grid gap-3 text-sm text-ink/65 sm:grid-cols-2">
                     <div>
-                      <dt className="font-semibold uppercase tracking-[0.12em] text-[0.65rem] text-mineral">
+                      <dt className="font-semibold uppercase tracking-[0.12em] text-[0.65rem] text-ember">
                         Laboratory
                       </dt>
                       <dd>{doc.laboratory ?? "—"}</dd>
                     </div>
                     <div>
-                      <dt className="font-semibold uppercase tracking-[0.12em] text-[0.65rem] text-mineral">
+                      <dt className="font-semibold uppercase tracking-[0.12em] text-[0.65rem] text-ember">
                         Sample date
                       </dt>
                       <dd>{doc.sampleDate ?? "—"}</dd>
                     </div>
                     <div className="sm:col-span-2">
-                      <dt className="font-semibold uppercase tracking-[0.12em] text-[0.65rem] text-mineral">
+                      <dt className="font-semibold uppercase tracking-[0.12em] text-[0.65rem] text-ember">
                         Applies to
                       </dt>
                       <dd>{doc.productOrSource}</dd>

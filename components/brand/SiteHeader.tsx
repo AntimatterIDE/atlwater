@@ -9,7 +9,8 @@ export function SiteHeader() {
   const items = getPrimaryNavItems();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-ink/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-ink">
+      <div className="h-0.5 bg-ember" aria-hidden="true" />
       <div className="container-site grid h-[4.25rem] grid-cols-[1fr_auto_1fr] items-center gap-3 sm:h-[4.75rem]">
         <div className="flex items-center gap-2 justify-self-start">
           <MobileNav items={items} />
@@ -34,7 +35,7 @@ export function SiteHeader() {
         <div className="flex items-center justify-end gap-3 justify-self-end">
           <a
             href={site.phone.href}
-            className="hidden text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-aqua transition-colors hover:text-ice lg:inline"
+            className="hidden text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-ice/70 transition-colors hover:text-ice lg:inline"
           >
             {site.phone.display}
           </a>
@@ -43,7 +44,7 @@ export function SiteHeader() {
             variant="inverse"
             className="hidden sm:inline-flex"
           >
-            Discuss Needs
+            Discuss fit
           </Button>
         </div>
       </div>

@@ -20,7 +20,7 @@ export function Logo({
   const text =
     tone === "light" ? "text-ice" : "text-ink";
   const sub =
-    tone === "light" ? "text-aqua" : "text-mineral";
+    tone === "light" ? "text-ice/55" : "text-ink/50";
 
   return (
     <Link

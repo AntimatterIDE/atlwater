@@ -21,7 +21,7 @@ export function SpecPanel({
   return (
     <div className={`border-l-2 border-ember bg-ice/80 pl-6 ${className}`}>
       {title ? (
-        <h3 className="mb-5 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-mineral">
+        <h3 className="mb-5 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-ember">
           {title}
         </h3>
       ) : null}
