@@ -69,22 +69,23 @@ export default function OurWaterPage() {
               }
             />
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Button href="/business-enquiries">Discuss fit</Button>
+              <Button href="/business-enquiries">Start a conversation</Button>
               <Button href="/quality" variant="secondary">
                 See the record
               </Button>
             </div>
           </div>
 
-          <div className="relative min-h-[70svh] border-t border-ink/10 bg-[#070d16] sm:min-h-full sm:border-t-0 sm:border-l sm:border-ink/10">
+          <div className="relative min-h-[70svh] border-t border-ink/10 bg-navy-950 sm:min-h-full sm:border-t-0 sm:border-l sm:border-ink/10">
             <div
               className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-ember"
               aria-hidden="true"
             />
+            <div
+              className="pointer-events-none absolute inset-0 bottle-glow"
+              aria-hidden="true"
+            />
             <BottleStage layout="plate" />
-            <p className="pointer-events-none absolute bottom-4 left-4 z-10 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-ice/45">
-              Provisional packaging
-            </p>
           </div>
         </div>
       </section>

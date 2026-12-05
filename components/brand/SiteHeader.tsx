@@ -30,7 +30,12 @@ export function SiteHeader() {
           </nav>
         </div>
 
-        <Logo priority tone="light" className="justify-self-center" />
+        <Logo
+          priority
+          showMark
+          tone="light"
+          className="justify-self-center"
+        />
 
         <div className="flex items-center justify-end gap-3 justify-self-end">
           <a
@@ -44,7 +49,7 @@ export function SiteHeader() {
             variant="inverse"
             className="hidden sm:inline-flex"
           >
-            Discuss fit
+            Enquire
           </Button>
         </div>
       </div>

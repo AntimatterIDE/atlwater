@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/brand/Button";
 import { site, type NavItem } from "@/content/site";
@@ -15,12 +14,6 @@ export function MobileNav({ items }: MobileNavProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
-  const pathname = usePathname();
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -96,6 +89,7 @@ export function MobileNav({ items }: MobileNavProps) {
             <Link
               key={item.href}
               href={item.href}
+              onClick={() => setOpen(false)}
               className="flex items-baseline justify-between gap-4 border-b border-white/10 px-1 py-4 text-ice"
             >
               <span className="font-display text-3xl tracking-[-0.03em]">
@@ -118,7 +112,7 @@ export function MobileNav({ items }: MobileNavProps) {
               variant="inverse"
               className="w-full"
             >
-              Discuss fit
+              Enquire
             </Button>
           </div>
         </nav>

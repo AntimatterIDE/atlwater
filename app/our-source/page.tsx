@@ -57,8 +57,9 @@ export default function OurSourcePage() {
               sizes="(max-width: 1024px) 100vw, 50vw"
               priority
             />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-ink/80 to-transparent p-5">
-              <p className="max-w-[18rem] font-mono text-[0.62rem] uppercase tracking-[0.18em] text-ice">
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-ink/20" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-5">
+              <p className="max-w-[18rem] font-mono text-[0.62rem] uppercase tracking-[0.18em] text-ice/70">
                 Regional atmosphere · Not verified source photography
               </p>
             </div>
@@ -97,7 +98,7 @@ export default function OurSourcePage() {
                 },
               ]}
             />
-            <Button href="/business-enquiries">Discuss fit</Button>
+            <Button href="/business-enquiries">Start a conversation</Button>
           </div>
         </div>
       </section>

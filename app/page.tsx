@@ -1,5 +1,4 @@
 import { BusinessPathways } from "@/components/home/BusinessPathways";
-import { CapabilitySection } from "@/components/home/CapabilitySection";
 import { FinalCta } from "@/components/home/FinalCta";
 import { Hero } from "@/components/home/Hero";
 import { ProcessSection } from "@/components/home/ProcessSection";
@@ -22,7 +21,6 @@ export default function HomePage() {
       <SourceSection />
       <WaterSection />
       <BusinessPathways />
-      <CapabilitySection />
       <QualitySection />
       <ProcessSection />
       <FinalCta />

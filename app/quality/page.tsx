@@ -88,7 +88,7 @@ export default function QualityPage() {
                 footnote={qualityPageCopy.missionNote}
               />
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button href="/business-enquiries">Discuss fit</Button>
+                <Button href="/business-enquiries">Ask about specifications</Button>
                 <Button href={site.phone.href} variant="secondary">
                   Call {site.phone.display}
                 </Button>

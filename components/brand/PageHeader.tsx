@@ -17,8 +17,16 @@ export function PageHeader({
   children,
 }: PageHeaderProps) {
   return (
-    <section className="border-b border-white/10 bg-ink text-ice">
-      <div className="container-site section-y">
+    <section className="relative isolate overflow-hidden border-b border-white/10 bg-ink text-ice">
+      <div
+        className="pointer-events-none absolute inset-0 hero-atmosphere opacity-70"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-ember"
+        aria-hidden="true"
+      />
+      <div className="container-site relative section-y">
         <SectionIntro
           as="h1"
           tone="ice"

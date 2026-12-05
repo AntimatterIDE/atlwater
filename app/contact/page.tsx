@@ -42,7 +42,7 @@ export default function ContactPage() {
         </p>
         <div className="pt-2">
           <Button href="/business-enquiries" variant="inverse">
-            Discuss fit
+            Start a conversation
           </Button>
         </div>
       </PageHeader>

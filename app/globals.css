@@ -125,7 +125,8 @@ body {
   max-width: 18ch;
 }
 
-.eyebrow {
+.eyebrow,
+.kicker {
   font-family: var(--font-ibm-plex-mono), ui-monospace, monospace;
   font-size: 0.68rem;
   font-weight: 500;
@@ -134,13 +135,54 @@ body {
   color: var(--ember);
 }
 
-.kicker {
-  font-family: var(--font-ibm-plex-mono), ui-monospace, monospace;
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--ember);
+.kicker-mineral {
+  color: var(--mineral);
+}
+
+.hero-atmosphere {
+  background:
+    radial-gradient(
+      ellipse 55% 70% at 12% 40%,
+      color-mix(in srgb, var(--navy-700) 28%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 40% 50% at 88% 18%,
+      color-mix(in srgb, var(--ember) 10%, transparent),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 70% 55% at 70% 100%,
+      color-mix(in srgb, var(--mineral) 12%, transparent),
+      transparent 60%
+    );
+}
+
+.bottle-glow {
+  background:
+    radial-gradient(
+      ellipse 52% 62% at 50% 48%,
+      color-mix(in srgb, var(--aqua) 14%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 40% 36% at 48% 42%,
+      color-mix(in srgb, white 7%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 90% 80% at 50% 65%,
+      color-mix(in srgb, var(--navy-900) 55%, transparent),
+      transparent 78%
+    );
+}
+
+.mineral-rule {
+  background: linear-gradient(
+    90deg,
+    var(--mineral),
+    color-mix(in srgb, var(--aqua) 70%, white)
+  );
 }
 
 .hairline {

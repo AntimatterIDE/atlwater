@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "tertiary" | "inverse";
+type Variant = "primary" | "secondary" | "tertiary" | "inverse" | "ghost";
 
 const variantClasses: Record<Variant, string> = {
   primary:
@@ -12,6 +12,8 @@ const variantClasses: Record<Variant, string> = {
     "bg-transparent text-ink border-b border-ember rounded-none px-0 py-1 hover:text-ember-deep",
   inverse:
     "bg-ice text-ink hover:bg-paper border border-transparent",
+  ghost:
+    "bg-transparent text-ice border border-ice/30 hover:border-ice hover:bg-ice/10",
 };
 
 type CommonProps = {

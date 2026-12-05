@@ -97,10 +97,14 @@ export function BottleStage({ layout = "stage" }: { layout?: "stage" | "plate" }
   const [state, setState] = useState<StageState>("poster");
   const [failed, setFailed] = useState(false);
   const [inView, setInView] = useState(true);
-  const [mounted, setMounted] = useState(false);
   const [mode, setMode] = useState<"photo" | "spin">("photo");
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
   const mobileTier = useSyncExternalStore(
     subscribeMobile,
     getMobileSnapshot,
@@ -131,10 +135,6 @@ export function BottleStage({ layout = "stage" }: { layout?: "stage" | "plate" }
     setFailed(true);
     setState("error");
     setMode("photo");
-  }, []);
-
-  useEffect(() => {
-    setMounted(true);
   }, []);
 
   useEffect(() => {
@@ -224,7 +224,7 @@ export function BottleStage({ layout = "stage" }: { layout?: "stage" | "plate" }
         <div
           className={`h-full w-full ${
             layout === "plate" ? "" : "bottle-packshot"
-          } ${reduceMotion || layout === "plate" ? "" : "bottle-float"}`}
+          } ${reduceMotion ? "" : "bottle-float"}`}
           style={{
             transform:
               reduceMotion || layout === "plate"

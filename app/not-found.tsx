@@ -18,12 +18,8 @@ export default function NotFound() {
           <Button href="/" variant="inverse">
             Back to home
           </Button>
-          <Button
-            href="/business-enquiries"
-            variant="secondary"
-            className="!border-ice/35 !text-ice hover:!border-ice hover:!bg-ice/10"
-          >
-            Discuss fit
+          <Button href="/business-enquiries" variant="ghost">
+            Start a conversation
           </Button>
         </div>
       </PageHeader>

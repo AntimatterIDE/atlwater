@@ -11,7 +11,7 @@ export function SiteFooter() {
     <footer className="bg-ink text-ice">
       <div className="container-site grid gap-12 border-b border-white/10 py-16 lg:grid-cols-[1.3fr_1fr_1fr]">
         <div className="space-y-6">
-          <Logo tone="light" />
+          <Logo tone="light" showMark />
           <p className="max-w-sm text-sm leading-relaxed text-ice/60">
             Natural spring water from Chatsworth, Georgia. Product clarity and
             serious commercial conversations — source to certainty.
