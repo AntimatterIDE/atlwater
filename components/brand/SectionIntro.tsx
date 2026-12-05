@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 type SectionIntroProps = {
   index?: string;
-  label: string;
+  label?: string;
   title: string;
   accent?: string;
   children?: ReactNode;
@@ -20,31 +20,42 @@ export function SectionIntro({
   as: Tag = "h2",
 }: SectionIntroProps) {
   const titleColor = tone === "ice" ? "text-ice" : "text-ink";
-  const bodyColor = tone === "ice" ? "text-ice/70" : "text-ink/72";
+  const accentColor = tone === "ice" ? "text-ice/55" : "text-ink/50";
+  const bodyColor = tone === "ice" ? "text-ice/70" : "text-ink/68";
   const labelColor = tone === "ice" ? "text-aqua" : "text-mineral";
+  const indexColor = tone === "ice" ? "text-ice/35" : "text-ink/35";
 
   return (
     <div className="max-w-3xl">
-      <p
-        className={`font-mono text-[0.68rem] font-medium uppercase tracking-[0.28em] ${labelColor}`}
-      >
-        {index ? `${index} — ${label}` : label}
-      </p>
+      {(index || label) && (
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+          {index ? (
+            <p
+              className={`font-mono text-[0.68rem] font-medium uppercase tracking-[0.22em] ${indexColor}`}
+            >
+              {index}
+            </p>
+          ) : null}
+          {label ? (
+            <p
+              className={`font-mono text-[0.68rem] font-medium uppercase tracking-[0.22em] ${labelColor}`}
+            >
+              {label}
+            </p>
+          ) : null}
+        </div>
+      )}
       <Tag
-        className={`mt-5 font-display text-[clamp(2.6rem,5.2vw,4.6rem)] leading-[0.88] tracking-[-0.045em] ${titleColor}`}
+        className={`font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-[0.92] tracking-[-0.04em] ${index || label ? "mt-4" : ""} ${titleColor}`}
       >
         {title}
         {accent ? (
-          <span
-            className={`block ${tone === "ice" ? "text-ice/55" : "text-ink/45"}`}
-          >
-            {accent}
-          </span>
+          <span className={`mt-2 block ${accentColor}`}>{accent}</span>
         ) : null}
       </Tag>
       {children ? (
         <div
-          className={`mt-6 max-w-xl space-y-4 text-base leading-relaxed sm:text-lg ${bodyColor}`}
+          className={`mt-5 max-w-xl space-y-4 text-base leading-relaxed sm:text-lg ${bodyColor}`}
         >
           {children}
         </div>

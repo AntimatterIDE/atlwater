@@ -55,7 +55,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-outfit);
-  --font-display: var(--font-instrument);
+  --font-display: var(--font-syne);
   --font-mono: var(--font-ibm-plex-mono);
   --radius-control: 0.125rem;
 }
@@ -101,9 +101,9 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-instrument), Georgia, "Times New Roman", serif;
-  letter-spacing: -0.03em;
-  font-weight: 400;
+  font-family: var(--font-syne), var(--font-outfit), system-ui, sans-serif;
+  letter-spacing: -0.04em;
+  font-weight: 700;
 }
 
 .container-site {

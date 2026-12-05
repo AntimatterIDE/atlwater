@@ -41,11 +41,11 @@ export function Logo({
       <span
         className={`flex flex-col ${compact ? "items-start" : "items-center text-center"} leading-none`}
       >
-        <span className="font-display text-[1.35rem] tracking-[-0.03em] sm:text-[1.55rem]">
+        <span className="font-display text-[1.25rem] tracking-[-0.04em] sm:text-[1.45rem]">
           North Georgia
         </span>
         <span
-          className={`mt-1 text-[0.58rem] font-semibold uppercase tracking-[0.28em] ${sub}`}
+          className={`mt-1.5 text-[0.58rem] font-semibold uppercase tracking-[0.26em] ${sub}`}
         >
           Natural Springs
         </span>
