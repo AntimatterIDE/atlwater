@@ -58,7 +58,7 @@ export function Hero() {
           </div>
 
           <div className="flex justify-center lg:justify-end">
-            <div className="stage-orb w-full max-w-[26rem] lg:max-w-[30rem]">
+            <div className="stage-orb w-full max-w-[26rem] p-4 lg:max-w-[30rem] lg:p-6">
               <BottleStage />
             </div>
           </div>
