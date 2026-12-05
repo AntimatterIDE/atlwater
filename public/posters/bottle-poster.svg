@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="960" viewBox="0 0 720 960" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="360" y1="0" x2="360" y2="960" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4F6F5"/>
+      <stop offset="1" stop-color="#E8ECEA"/>
+    </linearGradient>
+    <linearGradient id="pet" x1="260" y1="140" x2="480" y2="820" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D7EEF5" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#9AD4E6" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#2F6F8F" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="water" x1="300" y1="320" x2="420" y2="780" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5EC8E0" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#1D3B85" stop-opacity="0.25"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-10%" width="140%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#0B1F3A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="720" height="960" fill="url(#bg)"/>
+  <ellipse cx="360" cy="860" rx="140" ry="18" fill="#0B1F3A" opacity="0.12"/>
+  <g filter="url(#soft)">
+    <rect x="318" y="108" width="84" height="42" rx="8" fill="#0B1F3A"/>
+    <path d="M300 150c0-18 18-30 60-30s60 12 60 30v36c0 10-8 18-18 18H318c-10 0-18-8-18-18v-36Z" fill="#1D3B85"/>
+    <path d="M286 210c0-22 20-38 74-38s74 16 74 38v520c0 48-33 78-74 78s-74-30-74-78V210Z" fill="url(#pet)" stroke="#2F6F8F" stroke-opacity="0.35"/>
+    <path d="M300 340c0-8 16-14 60-14s60 6 60 14v370c0 36-24 58-60 58s-60-22-60-58V340Z" fill="url(#water)"/>
+    <rect x="312" y="250" width="96" height="120" rx="10" fill="#0B1F3A" opacity="0.88"/>
+    <text x="360" y="298" text-anchor="middle" fill="#F4F6F5" font-family="Georgia, serif" font-size="13" font-weight="600">NORTH GEORGIA</text>
+    <text x="360" y="318" text-anchor="middle" fill="#5EC8E0" font-family="Arial, sans-serif" font-size="9" letter-spacing="1.5">NATURAL SPRINGS</text>
+    <text x="360" y="338" text-anchor="middle" fill="#E8ECEA" font-family="Arial, sans-serif" font-size="8" letter-spacing="1">SPRING WATER</text>
+  </g>
+  <text x="360" y="920" text-anchor="middle" fill="#2F6F8F" font-family="Arial, sans-serif" font-size="11" letter-spacing="2">PROVISIONAL PRODUCT STAGE</text>
+</svg>
