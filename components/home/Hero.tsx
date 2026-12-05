@@ -20,30 +20,33 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      <div className="container-site relative flex min-h-[100svh] flex-col justify-between gap-10 pb-10 pt-10 lg:pb-14 lg:pt-14">
-        <div className="grid flex-1 items-end gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-8">
-          <div className="max-w-3xl space-y-7">
+      <div className="container-site relative flex min-h-[100svh] flex-col justify-between gap-8 pb-8 pt-8 lg:gap-10 lg:pb-14 lg:pt-12">
+        <div className="grid flex-1 items-center gap-5 lg:grid-cols-2 lg:gap-10">
+          <div className="space-y-4 lg:space-y-6">
             <p className="eyebrow !text-aqua">
               Natural Spring Water · Chatsworth, Georgia
             </p>
-
-            <div className="space-y-3">
-              <p className="font-display text-[clamp(2.8rem,8vw,6.5rem)] leading-[0.92] tracking-[-0.04em] text-ice">
+            <div className="space-y-2 lg:space-y-3">
+              <p className="font-display text-[clamp(2.6rem,9vw,6.5rem)] leading-[0.9] tracking-[-0.04em] text-ice">
                 North Georgia
                 <span className="mt-1 block text-aqua">Natural Springs</span>
               </p>
-              <h1 className="max-w-xl font-display text-[clamp(1.6rem,3.4vw,2.6rem)] leading-[1.15] text-ice/90">
+              <h1 className="max-w-xl font-display text-[clamp(1.35rem,3vw,2.5rem)] leading-[1.15] text-ice/90">
                 From the source. For what comes next.
               </h1>
             </div>
+          </div>
 
+          <div className="stage-orb mx-auto w-full max-w-[18rem] lg:row-span-2 lg:mx-0 lg:max-w-[30rem] lg:justify-self-end lg:self-center lg:p-6">
+            <BottleStage />
+          </div>
+
+          <div className="space-y-5 lg:col-start-1 lg:row-start-2">
             <span className="waterline !bg-ember" aria-hidden="true" />
-
-            <p className="max-w-xl text-base leading-relaxed text-ice/75 sm:text-lg">
+            <p className="max-w-xl text-[0.95rem] leading-relaxed text-ice/75 sm:text-lg">
               {site.description}
             </p>
-
-            <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button href="/business-enquiries" variant="inverse">
                 Discuss Your Water Needs
               </Button>
@@ -54,12 +57,6 @@ export function Hero() {
               >
                 Explore Our Water
               </Button>
-            </div>
-          </div>
-
-          <div className="flex justify-center lg:justify-end">
-            <div className="stage-orb w-full max-w-[26rem] p-4 lg:max-w-[30rem] lg:p-6">
-              <BottleStage />
             </div>
           </div>
         </div>
