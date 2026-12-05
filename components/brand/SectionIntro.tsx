@@ -46,7 +46,7 @@ export function SectionIntro({
         </div>
       )}
       <Tag
-        className={`font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-[0.92] tracking-[-0.04em] ${index || label ? "mt-4" : ""} ${titleColor}`}
+        className={`font-display text-[clamp(2.2rem,4vw,3.4rem)] font-semibold leading-[0.95] tracking-[-0.035em] ${index || label ? "mt-4" : ""} ${titleColor}`}
       >
         {title}
         {accent ? (

@@ -15,17 +15,17 @@ export function WaterSection() {
 
   const confirmedRows = [
     {
-      label: "Operating location",
+      label: "Location",
       value: address,
       visible: confirmed.some((c) => c.id === "location-chatsworth"),
     },
     {
-      label: "Product category",
-      value: "Natural spring water / bottled water",
+      label: "Category",
+      value: "Natural spring water",
       visible: confirmed.some((c) => c.id === "category-spring-water"),
     },
     {
-      label: "Direct contact",
+      label: "Contact",
       value: site.phone.display,
       visible: confirmed.some((c) => c.id === "phone-primary"),
     },
@@ -36,26 +36,25 @@ export function WaterSection() {
   return (
     <section id="water" className="bg-paper text-ink">
       <div className="container-site section-y">
-        <div className="grid gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20 lg:items-start">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16 lg:items-start">
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.35 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           >
             <p className="font-mono text-[0.68rem] uppercase tracking-[0.28em] text-mineral">
               Our Water
             </p>
-            <h2 className="mt-5 font-display text-[clamp(2.6rem,5.5vw,4.6rem)] leading-[0.9] tracking-[-0.045em]">
+            <h2 className="mt-4 font-display text-[clamp(2.2rem,4vw,3.4rem)] font-semibold leading-[0.95] tracking-[-0.035em]">
               Only what we can prove.
             </h2>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-ink/65 sm:text-lg">
+            <p className="mt-5 max-w-sm text-base leading-relaxed text-ink/65">
               {product?.description ??
                 "Natural spring water from Chatsworth, Georgia."}{" "}
-              The “pH 7+” mark on brand artwork is graphics, not a dated
-              laboratory analysis.
+              “pH 7+” on the mark is artwork, not a lab report.
             </p>
-            <div className="mt-9">
+            <div className="mt-8">
               <Button href="/our-water" variant="secondary">
                 Full fact register
               </Button>
@@ -63,31 +62,31 @@ export function WaterSection() {
           </motion.div>
 
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: 0.55,
+              delay: 0.06,
+              ease: [0.22, 1, 0.36, 1],
+            }}
           >
             <SpecPanel
               title="Confirmed today"
               rows={[
                 {
-                  label: "Category",
-                  value: product?.category ?? "Natural spring water",
-                },
-                {
-                  label: "Origin locality",
+                  label: "Origin",
                   value: product?.originLocality ?? "Chatsworth, Georgia",
                 },
                 {
                   label: "Packaging",
                   value:
                     product?.packaging.fidelity === "provisional"
-                      ? "Provisional development stage"
+                      ? "Provisional"
                       : "Approved",
                 },
                 {
-                  label: "Laboratory analysis",
+                  label: "Lab analysis",
                   value:
                     product?.analysisStatus === "published"
                       ? "Published"
@@ -95,7 +94,11 @@ export function WaterSection() {
                 },
                 ...confirmedRows,
               ]}
-              footnote={product?.packaging.fidelityNote}
+              footnote={
+                product?.packaging.fidelity === "provisional"
+                  ? "Bottle geometry is a development asset until approved packaging is supplied."
+                  : product?.packaging.fidelityNote
+              }
             />
           </motion.div>
         </div>

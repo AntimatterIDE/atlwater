@@ -97,8 +97,10 @@ const springConfig = { stiffness: 120, damping: 18, mass: 0.6 };
 
 export function BottleStage({
   layout = "stage",
+  tone = "light",
 }: {
   layout?: "stage" | "plate";
+  tone?: "light" | "dark";
 }) {
   const reduceMotion = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -304,7 +306,9 @@ export function BottleStage({
           >
             {layout === "plate" ? (
               <div
-                className="pointer-events-none absolute bottom-[4%] left-1/2 h-[8%] w-[42%] -translate-x-1/2 rounded-[100%] bg-ink/25 blur-2xl"
+                className={`pointer-events-none absolute bottom-[4%] left-1/2 h-[8%] w-[42%] -translate-x-1/2 rounded-[100%] blur-2xl ${
+                  tone === "dark" ? "bg-aqua/25" : "bg-ink/25"
+                }`}
                 aria-hidden="true"
               />
             ) : null}
@@ -318,7 +322,9 @@ export function BottleStage({
               alt=""
               className={
                 layout === "plate"
-                  ? "relative z-[1] h-full w-full object-contain object-center drop-shadow-[0_28px_50px_rgba(7,11,18,0.28)]"
+                  ? tone === "dark"
+                    ? "relative z-[1] h-full w-full object-contain object-center drop-shadow-[0_30px_60px_rgba(126,200,219,0.22)]"
+                    : "relative z-[1] h-full w-full object-contain object-center drop-shadow-[0_28px_50px_rgba(7,11,18,0.28)]"
                   : "h-full w-full object-contain"
               }
               decoding="async"
