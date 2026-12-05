@@ -4,39 +4,52 @@ import { site } from "@/content/site";
 
 type LogoProps = {
   className?: string;
-  showWordmark?: boolean;
+  showMark?: boolean;
+  tone?: "light" | "dark";
   priority?: boolean;
+  compact?: boolean;
 };
 
 export function Logo({
   className = "",
-  showWordmark = true,
+  showMark = false,
+  tone = "dark",
   priority = false,
+  compact = false,
 }: LogoProps) {
+  const text =
+    tone === "light" ? "text-ice" : "text-ink";
+  const sub =
+    tone === "light" ? "text-aqua" : "text-mineral";
+
   return (
     <Link
       href="/"
-      className={`group inline-flex items-center gap-3 text-navy-900 no-underline ${className}`}
+      className={`group inline-flex items-center gap-3 no-underline ${text} ${className}`}
       aria-label={`${site.name} home`}
     >
-      <Image
-        src="/brand/logo-mark.jpg"
-        alt=""
-        width={48}
-        height={66}
-        priority={priority}
-        className="h-11 w-auto object-contain sm:h-12"
-      />
-      {showWordmark ? (
-        <span className="flex max-w-[11rem] flex-col leading-tight sm:max-w-[14rem]">
-          <span className="font-display text-[0.95rem] font-semibold tracking-[-0.02em] sm:text-base">
-            North Georgia
-          </span>
-          <span className="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-mineral-600 sm:text-xs">
-            Natural Springs
-          </span>
-        </span>
+      {showMark ? (
+        <Image
+          src="/brand/logo-mark.jpg"
+          alt=""
+          width={40}
+          height={55}
+          priority={priority}
+          className="h-10 w-auto object-contain sm:h-11"
+        />
       ) : null}
+      <span
+        className={`flex flex-col ${compact ? "items-start" : "items-center text-center"} leading-none`}
+      >
+        <span className="font-display text-[1.35rem] tracking-[-0.03em] sm:text-[1.55rem]">
+          North Georgia
+        </span>
+        <span
+          className={`mt-1 text-[0.58rem] font-semibold uppercase tracking-[0.28em] ${sub}`}
+        >
+          Natural Springs
+        </span>
+      </span>
     </Link>
   );
 }

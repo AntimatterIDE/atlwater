@@ -7,24 +7,23 @@ export function WaterSection() {
   const product = getPrimaryProduct();
 
   return (
-    <section id="water" className="section-y">
-      <div className="container-site grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-        <div className="space-y-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-mineral-600">
-            Our Water
-          </p>
-          <h2 className="font-display text-3xl font-semibold text-navy-900 sm:text-4xl">
-            Natural spring water, clearly described
+    <section id="water" className="section-y border-y border-ink/8 bg-paper">
+      <div className="container-site grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
+        <div className="space-y-6">
+          <p className="eyebrow">Our Water</p>
+          <h2 className="font-display text-[clamp(2.4rem,5vw,4rem)] leading-[0.95] text-ink">
+            Clear water.
+            <span className="block">Clear facts.</span>
           </h2>
           <Waterline />
-          <p className="measure text-base leading-relaxed text-navy-900/80">
+          <p className="measure text-lg leading-relaxed text-ink/75">
             {product?.description ??
               "Natural spring water from Chatsworth, Georgia."}
           </p>
-          <p className="measure text-sm leading-relaxed text-navy-900/60">
+          <p className="measure text-sm leading-relaxed text-ink/55">
             The “pH 7+” mark on our brand artwork is brand graphics, not a dated
             laboratory analysis. When current test reports are approved, they
-            will appear here with units, sample date, laboratory, and scope.
+            appear here with units, sample date, laboratory, and scope.
           </p>
           <Button href="/our-water" variant="secondary">
             View water details
@@ -34,8 +33,14 @@ export function WaterSection() {
         <SpecPanel
           title="What we can state today"
           rows={[
-            { label: "Category", value: product?.category ?? "Natural spring water" },
-            { label: "Origin locality", value: product?.originLocality ?? "Chatsworth, Georgia" },
+            {
+              label: "Category",
+              value: product?.category ?? "Natural spring water",
+            },
+            {
+              label: "Origin locality",
+              value: product?.originLocality ?? "Chatsworth, Georgia",
+            },
             {
               label: "Packaging fidelity",
               value:

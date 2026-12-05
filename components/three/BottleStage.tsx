@@ -171,7 +171,7 @@ export function BottleStage() {
   return (
     <div
       ref={rootRef}
-      className="relative aspect-[3/4] w-full max-w-md overflow-hidden rounded-[var(--radius-control)] bg-stone-100 lg:max-w-none"
+      className="relative aspect-[3/4] w-full max-w-md overflow-hidden lg:max-w-none"
       onPointerMove={onPointerMove}
       onPointerDown={(event) => {
         dragging.current = true;
@@ -220,7 +220,7 @@ export function BottleStage() {
       ) : null}
 
       {stageState === "loading" ? (
-        <p className="pointer-events-none absolute bottom-4 left-4 rounded bg-white/80 px-2 py-1 text-xs text-mineral-600">
+        <p className="pointer-events-none absolute bottom-4 left-4 rounded bg-white/80 px-2 py-1 text-xs text-mineral">
           Preparing product stage…
         </p>
       ) : null}
@@ -229,7 +229,7 @@ export function BottleStage() {
         <div className="absolute bottom-3 right-3 flex gap-2">
           <button
             type="button"
-            className="rounded-[var(--radius-control)] bg-white/90 px-2 py-1 text-xs font-medium text-navy-900 shadow-sm"
+            className="rounded-[var(--radius-control)] bg-white/90 px-2 py-1 text-xs font-medium text-ink shadow-sm"
             onClick={resetOrientation}
           >
             Reset view

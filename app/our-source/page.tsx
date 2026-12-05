@@ -18,7 +18,7 @@ export const metadata = createPageMetadata({
 
 export default function OurSourcePage() {
   return (
-    <main id="main-content" className="section-y">
+    <main id="main-content">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -31,25 +31,26 @@ export default function OurSourcePage() {
         }}
       />
 
-      <div className="container-site space-y-12">
-        <header className="max-w-3xl space-y-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-mineral-600">
-            Our Source
-          </p>
-          <h1 className="font-display text-4xl font-semibold text-navy-900 sm:text-5xl">
-            Origin with clarity
+      <section className="border-b border-ink/10 bg-ink text-ice">
+        <div className="container-site section-y max-w-4xl">
+          <p className="eyebrow !text-aqua">Our Source</p>
+          <h1 className="mt-6 font-display text-[clamp(3rem,7vw,5.5rem)] leading-[0.92]">
+            Origin with
+            <span className="block text-ember">clarity</span>
           </h1>
-          <Waterline />
-          <p className="text-lg leading-relaxed text-navy-900/80">
+          <Waterline className="mt-6 !bg-ember" />
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ice/70">
             {site.name} operates from Chatsworth, Georgia, in North Georgia’s
             mountain foothills. We present only what we can substantiate about
             our origin and leave geological storytelling that lacks evidence off
             this page.
           </p>
-        </header>
+        </div>
+      </section>
 
-        <div className="grid items-start gap-10 lg:grid-cols-2">
-          <SourceReveal className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-control)] bg-stone-100">
+      <section className="section-y bg-ice">
+        <div className="container-site grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
+          <SourceReveal className="relative aspect-[4/5] overflow-hidden bg-mist">
             <Image
               src="/brand/mountains-atmosphere.jpg"
               alt="Atmospheric photograph of layered North Georgia mountain ridges"
@@ -60,34 +61,38 @@ export default function OurSourcePage() {
             />
           </SourceReveal>
 
-          <div className="space-y-5">
-            <h2 className="font-display text-2xl font-semibold text-navy-900">
-              What is established
-            </h2>
-            <ul className="space-y-3 text-base leading-relaxed text-navy-900/80">
-              <li>Company: {site.name}</li>
-              <li>
-                Location: {site.address.street}, {site.address.city},{" "}
-                {site.address.region} {site.address.postalCode}
-              </li>
-              <li>Category: natural spring water and bottled-water products</li>
-            </ul>
-            <h2 className="pt-4 font-display text-2xl font-semibold text-navy-900">
-              What we do not claim here
-            </h2>
-            <ul className="space-y-3 text-sm leading-relaxed text-navy-900/65">
-              <li>Aquifer age or subterranean travel time</li>
-              <li>Specific source boundaries or protected acreage figures</li>
-              <li>
-                That the landscape photograph is a documentary image of the
-                source property
-              </li>
-              <li>Unverified annual capacity or discharge statistics</li>
-            </ul>
+          <div className="space-y-8">
+            <div>
+              <h2 className="font-display text-3xl text-ink">
+                What is established
+              </h2>
+              <ul className="mt-5 space-y-3 text-base leading-relaxed text-ink/75">
+                <li>Company: {site.name}</li>
+                <li>
+                  Location: {site.address.street}, {site.address.city},{" "}
+                  {site.address.region} {site.address.postalCode}
+                </li>
+                <li>Category: natural spring water and bottled-water products</li>
+              </ul>
+            </div>
+            <div>
+              <h2 className="font-display text-3xl text-ink">
+                What we do not claim here
+              </h2>
+              <ul className="mt-5 space-y-3 text-sm leading-relaxed text-ink/55">
+                <li>Aquifer age or subterranean travel time</li>
+                <li>Specific source boundaries or protected acreage figures</li>
+                <li>
+                  That the landscape photograph is a documentary image of the
+                  source property
+                </li>
+                <li>Unverified annual capacity or discharge statistics</li>
+              </ul>
+            </div>
             <Button href="/business-enquiries">Discuss Your Water Needs</Button>
           </div>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

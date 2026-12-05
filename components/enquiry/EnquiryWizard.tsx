@@ -129,12 +129,12 @@ export function EnquiryWizard({ initialIntention }: Props) {
   }
 
   return (
-    <div className="border border-stone-100 bg-white/70 p-6 sm:p-8">
-      <div className="mb-6 flex items-center justify-between gap-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-mineral-600">
+    <div className="border border-ink/10 bg-paper p-6 shadow-[0_24px_80px_rgba(7,11,18,0.06)] sm:p-10">
+      <div className="mb-8 flex items-center justify-between gap-4">
+        <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-ember">
           {progressLabel}
         </p>
-        <p className="text-xs text-navy-900/55">Fields marked * are required</p>
+        <p className="text-xs text-ink/45">Fields marked * are required</p>
       </div>
 
       <form className="space-y-6" onSubmit={onSubmit} noValidate>
@@ -151,7 +151,7 @@ export function EnquiryWizard({ initialIntention }: Props) {
 
         {step === 1 ? (
           <fieldset className="space-y-4">
-            <legend className="text-lg font-semibold text-navy-900">
+            <legend className="text-lg font-semibold text-ink">
               What brings you here?
             </legend>
             <div className="grid gap-3">
@@ -160,8 +160,8 @@ export function EnquiryWizard({ initialIntention }: Props) {
                   key={intention}
                   className={`flex cursor-pointer items-start gap-3 border px-4 py-3 ${
                     form.intention === intention
-                      ? "border-navy-900 bg-stone-50"
-                      : "border-stone-100"
+                      ? "border-ink bg-ice"
+                      : "border-ink/10"
                   }`}
                 >
                   <input
@@ -173,7 +173,7 @@ export function EnquiryWizard({ initialIntention }: Props) {
                     className="mt-1"
                   />
                   <span>
-                    <span className="block font-medium text-navy-900">
+                    <span className="block font-medium text-ink">
                       {intentionLabels[intention]}
                     </span>
                   </span>
@@ -185,7 +185,7 @@ export function EnquiryWizard({ initialIntention }: Props) {
 
         {step === 2 ? (
           <fieldset className="space-y-4">
-            <legend className="text-lg font-semibold text-navy-900">
+            <legend className="text-lg font-semibold text-ink">
               Business requirements
             </legend>
 
@@ -262,7 +262,7 @@ export function EnquiryWizard({ initialIntention }: Props) {
               </Field>
             </div>
 
-            <p className="text-xs text-navy-900/55">
+            <p className="text-xs text-ink/55">
               Choose “not-determined” if volume is still exploratory. Volume
               inputs are not quotes, freight prices, or availability estimates.
             </p>
@@ -299,11 +299,11 @@ export function EnquiryWizard({ initialIntention }: Props) {
 
         {step === 3 ? (
           <fieldset className="space-y-4">
-            <legend className="text-lg font-semibold text-navy-900">
+            <legend className="text-lg font-semibold text-ink">
               Contact & review
             </legend>
 
-            <div className="rounded-[var(--radius-control)] border border-stone-100 bg-stone-50 p-4 text-sm text-navy-900/80">
+            <div className="rounded-[var(--radius-control)] border border-ink/10 bg-ice p-4 text-sm text-ink/80">
               <p>
                 <strong>Intention:</strong> {intentionLabels[form.intention]}
               </p>
@@ -354,7 +354,7 @@ export function EnquiryWizard({ initialIntention }: Props) {
               </Field>
             </div>
 
-            <label className="flex items-start gap-3 text-sm text-navy-900/80">
+            <label className="flex items-start gap-3 text-sm text-ink/80">
               <input
                 type="checkbox"
                 className="mt-1"
@@ -367,7 +367,7 @@ export function EnquiryWizard({ initialIntention }: Props) {
               </span>
             </label>
 
-            <p className="text-xs leading-relaxed text-navy-900/55">
+            <p className="text-xs leading-relaxed text-ink/55">
               Submitting this form is not a confirmed order, supply guarantee,
               binding quote, distribution appointment, or credit approval.
             </p>
@@ -379,7 +379,7 @@ export function EnquiryWizard({ initialIntention }: Props) {
             role="status"
             className={`rounded-[var(--radius-control)] border px-4 py-3 text-sm ${
               statusTone === "ok"
-                ? "border-mineral-600/40 bg-stone-50 text-navy-900"
+                ? "border-mineral/40 bg-ice text-ink"
                 : "border-danger/40 bg-white text-danger"
             }`}
           >
@@ -434,7 +434,7 @@ function Field({
 }) {
   return (
     <label className="block space-y-2 text-sm">
-      <span className="font-medium text-navy-900">{label}</span>
+      <span className="font-medium text-ink">{label}</span>
       {children}
       {error ? <span className="block text-xs text-danger">{error}</span> : null}
     </label>

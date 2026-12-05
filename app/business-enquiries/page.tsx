@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { Waterline } from "@/components/brand/Waterline";
 import { EnquiryWizard } from "@/components/enquiry/EnquiryWizard";
 import { site } from "@/content/site";
 import {
@@ -35,7 +34,7 @@ export default function BusinessEnquiriesPage({
   searchParams: Promise<{ intention?: string | string[] }>;
 }) {
   return (
-    <main id="main-content" className="section-y">
+    <main id="main-content">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -48,25 +47,23 @@ export default function BusinessEnquiriesPage({
         }}
       />
 
-      <div className="container-site grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-        <div className="space-y-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-mineral-600">
-            Business enquiries
-          </p>
-          <h1 className="font-display text-4xl font-semibold text-navy-900 sm:text-5xl">
-            Discuss your water needs
+      <section className="border-b border-ink/10 bg-ink text-ice">
+        <div className="container-site section-y max-w-4xl">
+          <p className="eyebrow !text-aqua">Business enquiries</p>
+          <h1 className="mt-6 font-display text-[clamp(2.8rem,6vw,5rem)] leading-[0.92]">
+            Discuss your
+            <span className="block text-ember">water needs</span>
           </h1>
-          <Waterline />
-          <p className="text-base leading-relaxed text-navy-900/80">
-            Use this form to share requirements for sourcing, distribution
-            interest, retail or hospitality programs, or other business
-            conversations. Submitting an enquiry does not create an order,
-            reserve supply, or approve a distributorship.
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ice/70">
+            Share requirements for sourcing, distribution interest, retail or
+            hospitality programs, or other business conversations. Submitting an
+            enquiry does not create an order, reserve supply, or approve a
+            distributorship.
           </p>
-          <div className="space-y-2 text-sm text-navy-900/75">
+          <div className="mt-6 space-y-2 text-sm text-ice/65">
             <p>
               Prefer to talk now?{" "}
-              <a className="font-medium underline" href={site.phone.href}>
+              <a className="font-semibold text-aqua underline" href={site.phone.href}>
                 Call {site.phone.display}
               </a>
             </p>
@@ -75,17 +72,21 @@ export default function BusinessEnquiriesPage({
             </p>
           </div>
         </div>
+      </section>
 
-        <Suspense
-          fallback={
-            <div className="border border-stone-100 bg-white/70 p-8 text-sm text-navy-900/60">
-              Loading enquiry form…
-            </div>
-          }
-        >
-          <EnquiryForm searchParams={searchParams} />
-        </Suspense>
-      </div>
+      <section className="section-y bg-ice">
+        <div className="container-site max-w-3xl">
+          <Suspense
+            fallback={
+              <div className="border border-ink/10 bg-paper p-8 text-sm text-ink/55">
+                Loading enquiry form…
+              </div>
+            }
+          >
+            <EnquiryForm searchParams={searchParams} />
+          </Suspense>
+        </div>
+      </section>
     </main>
   );
 }

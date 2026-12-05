@@ -8,29 +8,26 @@ export function SiteFooter() {
   const address = formatAddressLines();
 
   return (
-    <footer className="border-t border-stone-100 bg-navy-900 text-stone-50">
-      <div className="container-site grid gap-10 py-14 lg:grid-cols-[1.2fr_1fr_1fr]">
-        <div className="space-y-5">
-          <Logo
-            className="[&_span]:text-stone-50 [&_.text-mineral-600]:text-aqua-400"
-            showWordmark
-          />
-          <p className="measure max-w-sm text-sm leading-relaxed text-stone-50/75">
-            Natural spring water from Chatsworth, Georgia. Built for product
-            clarity and serious commercial conversations.
+    <footer className="bg-navy-950 text-ice">
+      <div className="container-site grid gap-12 border-b border-white/10 py-16 lg:grid-cols-[1.3fr_1fr_1fr]">
+        <div className="space-y-6">
+          <Logo tone="light" />
+          <p className="max-w-sm text-sm leading-relaxed text-ice/60">
+            Natural spring water from Chatsworth, Georgia. Product clarity and
+            serious commercial conversations — source to certainty.
           </p>
         </div>
 
         <div>
-          <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-aqua-400">
+          <h2 className="mb-5 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-ember">
             Explore
           </h2>
-          <ul className="space-y-2">
+          <ul className="space-y-3">
             {items.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-sm text-stone-50/85 transition-colors hover:text-white"
+                  className="text-sm text-ice/75 transition-colors hover:text-ice"
                 >
                   {item.label}
                 </Link>
@@ -40,17 +37,20 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-aqua-400">
+          <h2 className="mb-5 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-ember">
             Contact
           </h2>
-          <address className="space-y-2 text-sm not-italic text-stone-50/85">
-            <p>{site.name}</p>
+          <address className="space-y-2 text-sm not-italic text-ice/75">
+            <p className="text-ice">{site.name}</p>
             {address.map((line) => (
               <p key={line}>{line}</p>
             ))}
-            <p>
+            <p className="pt-2">
               Phone:{" "}
-              <a className="underline-offset-2 hover:underline" href={site.phone.href}>
+              <a
+                className="text-aqua underline-offset-4 hover:underline"
+                href={site.phone.href}
+              >
                 {site.phone.display}
               </a>
             </p>
@@ -61,13 +61,9 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="container-site flex flex-col gap-2 py-5 text-xs text-stone-50/55 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © 2026 {site.name}. All rights reserved.
-          </p>
-          <p>Source to certainty.</p>
-        </div>
+      <div className="container-site flex flex-col gap-2 py-6 text-[0.7rem] uppercase tracking-[0.14em] text-ice/40 sm:flex-row sm:items-center sm:justify-between">
+        <p>© 2026 {site.name}</p>
+        <p className="text-ember/80">Source to certainty</p>
       </div>
     </footer>
   );

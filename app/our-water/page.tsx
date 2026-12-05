@@ -1,6 +1,5 @@
 import { Button } from "@/components/brand/Button";
 import { SpecPanel } from "@/components/brand/SpecPanel";
-import { Waterline } from "@/components/brand/Waterline";
 import { BottleStage } from "@/components/three/BottleStage";
 import { getPrimaryProduct } from "@/content/products";
 import {
@@ -20,7 +19,7 @@ export default function OurWaterPage() {
   const product = getPrimaryProduct();
 
   return (
-    <main id="main-content" className="section-y">
+    <main id="main-content" className="bg-ice">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -33,16 +32,14 @@ export default function OurWaterPage() {
         }}
       />
 
-      <div className="container-site grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="space-y-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-mineral-600">
-            Our Water
-          </p>
-          <h1 className="font-display text-4xl font-semibold text-navy-900 sm:text-5xl">
+      <div className="container-site grid gap-12 section-y lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+        <div className="space-y-7">
+          <p className="eyebrow">Our Water</p>
+          <h1 className="font-display text-[clamp(2.8rem,6vw,4.8rem)] leading-[0.92] text-ink">
             {product?.name ?? "Natural Spring Water"}
           </h1>
-          <Waterline />
-          <p className="text-lg leading-relaxed text-navy-900/80">
+          <span className="waterline" aria-hidden="true" />
+          <p className="text-lg leading-relaxed text-ink/75">
             {product?.description}
           </p>
 
@@ -50,7 +47,10 @@ export default function OurWaterPage() {
             title="Product facts"
             rows={[
               { label: "Category", value: product?.category ?? "—" },
-              { label: "Origin locality", value: product?.originLocality ?? "—" },
+              {
+                label: "Origin locality",
+                value: product?.originLocality ?? "—",
+              },
               {
                 label: "Net contents",
                 value: product?.netContentsLabel ?? "Not published yet",
@@ -79,9 +79,9 @@ export default function OurWaterPage() {
         </div>
 
         <div className="flex justify-center lg:justify-end">
-          <div className="w-full max-w-md space-y-3">
+          <div className="stage-orb w-full max-w-md space-y-3">
             <BottleStage />
-            <p className="text-xs leading-relaxed text-navy-900/55">
+            <p className="text-xs leading-relaxed text-ink/50">
               3D packaging shown is a provisional development visualization. It
               is not an approved retail SKU claim until packaging assets are
               confirmed.

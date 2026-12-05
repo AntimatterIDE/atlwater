@@ -1,24 +1,27 @@
 import Link from "next/link";
-import { Waterline } from "@/components/brand/Waterline";
 
 const pathways = [
   {
     intention: "sourcing",
+    index: "01",
     title: "Sourcing water",
     body: "Share volume hypotheses, destination region, and timing so we can discuss fit.",
   },
   {
     intention: "distribution",
+    index: "02",
     title: "Distribution interest",
     body: "Tell us about territory and channels. This opens a conversation — not an automatic appointment.",
   },
   {
     intention: "retail-hospitality",
+    index: "03",
     title: "Retail or hospitality",
     body: "Explore whether our water and formats can support your program requirements.",
   },
   {
     intention: "other",
+    index: "04",
     title: "Other business enquiry",
     body: "Partnership ideas and adjacent commercial questions are welcome here.",
   },
@@ -26,43 +29,42 @@ const pathways = [
 
 export function BusinessPathways() {
   return (
-    <section className="section-y bg-navy-900 text-stone-50">
-      <div className="container-site space-y-10">
-        <div className="max-w-2xl space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-aqua-400">
-            Business pathways
-          </p>
-          <h2 className="font-display text-3xl font-semibold sm:text-4xl">
-            Choose how you want to start the conversation
+    <section className="section-y bg-ink text-ice">
+      <div className="container-site space-y-12">
+        <div className="max-w-3xl space-y-5">
+          <p className="eyebrow !text-aqua">Business pathways</p>
+          <h2 className="font-display text-[clamp(2.5rem,5.5vw,4.5rem)] leading-[0.95]">
+            Choose how the
+            <span className="block text-ember">conversation begins</span>
           </h2>
-          <span className="block h-px w-24 bg-aqua-400" aria-hidden="true" />
-          <p className="text-base leading-relaxed text-stone-50/75">
+          <p className="max-w-xl text-base leading-relaxed text-ice/65 sm:text-lg">
             These pathways route your enquiry. They do not imply that every
             service line is currently offered.
           </p>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-px bg-white/10 md:grid-cols-2">
           {pathways.map((item) => (
             <Link
               key={item.intention}
               href={`/business-enquiries?intention=${item.intention}`}
-              className="group border border-white/15 bg-white/5 p-6 transition-colors hover:bg-white/10"
+              className="group bg-ink p-7 transition-colors hover:bg-navy-950 sm:p-9"
             >
-              <h3 className="text-lg font-semibold text-white group-hover:text-aqua-400">
+              <div className="flex items-baseline justify-between gap-4">
+                <p className="font-mono text-xs text-ember">{item.index}</p>
+                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-aqua opacity-0 transition-opacity group-hover:opacity-100">
+                  Start enquiry →
+                </p>
+              </div>
+              <h3 className="mt-6 font-display text-3xl leading-none text-ice transition-colors group-hover:text-aqua">
                 {item.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-stone-50/70">
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-ice/60">
                 {item.body}
-              </p>
-              <p className="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-aqua-400">
-                Start enquiry
               </p>
             </Link>
           ))}
         </div>
-
-        <Waterline className="!bg-aqua-400 max-w-[4rem]" animated={false} />
       </div>
     </section>
   );

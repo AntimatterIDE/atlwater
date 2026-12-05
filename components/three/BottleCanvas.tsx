@@ -51,7 +51,7 @@ export function BottleCanvas({
       }}
       frameloop={active ? "always" : "never"}
       onCreated={({ gl }) => {
-        gl.setClearColor("#f4f6f5", 0);
+        gl.setClearColor("#000000", 0);
       }}
       aria-hidden="true"
     >

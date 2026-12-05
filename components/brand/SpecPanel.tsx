@@ -19,29 +19,29 @@ export function SpecPanel({
   className = "",
 }: SpecPanelProps) {
   return (
-    <div
-      className={`border-l border-mineral-600 bg-white/40 pl-5 ${className}`}
-    >
+    <div className={`border-l-2 border-ember bg-ice/80 pl-6 ${className}`}>
       {title ? (
-        <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.14em] text-mineral-600">
+        <h3 className="mb-5 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-mineral">
           {title}
         </h3>
       ) : null}
-      <dl className="space-y-3">
+      <dl className="space-y-5">
         {rows.map((row) => (
           <div
             key={row.label}
-            className="grid gap-1 sm:grid-cols-[10rem_1fr] sm:gap-4"
+            className="grid gap-1 border-b border-ink/8 pb-4 last:border-b-0 last:pb-0 sm:grid-cols-[11rem_1fr] sm:gap-6"
           >
-            <dt className="text-sm text-navy-900/65">{row.label}</dt>
-            <dd className="font-mono text-sm text-navy-900">{row.value}</dd>
+            <dt className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-ink/45">
+              {row.label}
+            </dt>
+            <dd className="font-mono text-sm leading-relaxed text-ink">
+              {row.value}
+            </dd>
           </div>
         ))}
       </dl>
       {footnote ? (
-        <p className="mt-4 text-xs leading-relaxed text-navy-900/55">
-          {footnote}
-        </p>
+        <p className="mt-5 text-xs leading-relaxed text-ink/50">{footnote}</p>
       ) : null}
     </div>
   );

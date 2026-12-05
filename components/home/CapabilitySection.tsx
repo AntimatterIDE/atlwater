@@ -25,17 +25,16 @@ export function CapabilitySection() {
   ].filter((slot) => slot.visible);
 
   return (
-    <section className="section-y">
-      <div className="container-site space-y-8">
-        <div className="max-w-2xl space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-mineral-600">
-            Capability & evidence
-          </p>
-          <h2 className="font-display text-3xl font-semibold text-navy-900 sm:text-4xl">
-            What we can substantiate today
+    <section className="section-y bg-ice">
+      <div className="container-site space-y-10">
+        <div className="max-w-2xl space-y-5">
+          <p className="eyebrow">Capability & evidence</p>
+          <h2 className="font-display text-[clamp(2.3rem,4.5vw,3.8rem)] leading-[0.95] text-ink">
+            What we can
+            <span className="block">substantiate today</span>
           </h2>
           <Waterline />
-          <p className="text-base leading-relaxed text-navy-900/75">
+          <p className="text-base leading-relaxed text-ink/70 sm:text-lg">
             Capability details publish only when verified. Unconfirmed capacity
             figures, service territories, and certifications are intentionally
             omitted.
@@ -43,18 +42,23 @@ export function CapabilitySection() {
         </div>
 
         {slots.length > 0 ? (
-          <dl className="grid gap-6 border-t border-stone-100 pt-8 sm:grid-cols-3">
+          <dl className="grid gap-0 border-t border-ink/12 sm:grid-cols-3">
             {slots.map((slot) => (
-              <div key={slot.label} className="space-y-2">
-                <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-mineral-600">
+              <div
+                key={slot.label}
+                className="border-b border-ink/12 py-8 sm:border-b-0 sm:border-r sm:px-6 sm:py-10 sm:first:pl-0 sm:last:border-r-0 sm:last:pr-0"
+              >
+                <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-mineral">
                   {slot.label}
                 </dt>
-                <dd className="text-base text-navy-900">{slot.value}</dd>
+                <dd className="mt-4 font-display text-2xl leading-snug text-ink">
+                  {slot.value}
+                </dd>
               </div>
             ))}
           </dl>
         ) : (
-          <p className="text-sm text-navy-900/60">
+          <p className="text-sm text-ink/55">
             Additional capability metrics will appear here when approved.
           </p>
         )}

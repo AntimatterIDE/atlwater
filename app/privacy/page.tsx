@@ -1,4 +1,3 @@
-import { Waterline } from "@/components/brand/Waterline";
 import { site } from "@/content/site";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
@@ -10,16 +9,18 @@ export const metadata = createPageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <main id="main-content" className="section-y">
-      <div className="container-site max-w-3xl space-y-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-mineral-600">
-          Privacy
-        </p>
-        <h1 className="font-display text-4xl font-semibold text-navy-900">
-          Privacy policy
-        </h1>
-        <Waterline />
-        <div className="space-y-4 text-base leading-relaxed text-navy-900/80">
+    <main id="main-content">
+      <section className="border-b border-ink/10 bg-ink text-ice">
+        <div className="container-site section-y max-w-3xl">
+          <p className="eyebrow !text-aqua">Privacy</p>
+          <h1 className="mt-6 font-display text-[clamp(2.8rem,6vw,5rem)] leading-[0.92]">
+            Privacy policy
+          </h1>
+        </div>
+      </section>
+
+      <section className="section-y bg-ice">
+        <div className="container-site max-w-3xl space-y-5 text-base leading-relaxed text-ink/75">
           <p>
             {site.name} collects business enquiry information you voluntarily
             submit — such as company name, contact name, email address, phone
@@ -37,13 +38,13 @@ export default function PrivacyPage() {
           </p>
           <p>
             For privacy questions, call{" "}
-            <a className="underline" href={site.phone.href}>
+            <a className="font-semibold text-mineral underline" href={site.phone.href}>
               {site.phone.display}
             </a>
             .
           </p>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

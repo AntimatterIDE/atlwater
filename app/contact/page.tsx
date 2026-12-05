@@ -1,5 +1,4 @@
 import { Button } from "@/components/brand/Button";
-import { Waterline } from "@/components/brand/Waterline";
 import { formatAddressLines, site } from "@/content/site";
 import {
   breadcrumbJsonLd,
@@ -18,7 +17,7 @@ export default function ContactPage() {
   const address = formatAddressLines();
 
   return (
-    <main id="main-content" className="section-y">
+    <main id="main-content">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -31,43 +30,49 @@ export default function ContactPage() {
         }}
       />
 
-      <div className="container-site grid gap-12 lg:grid-cols-2">
-        <div className="space-y-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-mineral-600">
-            Contact
-          </p>
-          <h1 className="font-display text-4xl font-semibold text-navy-900 sm:text-5xl">
-            Reach the team
+      <section className="border-b border-ink/10 bg-ink text-ice">
+        <div className="container-site section-y max-w-4xl">
+          <p className="eyebrow !text-aqua">Contact</p>
+          <h1 className="mt-6 font-display text-[clamp(2.8rem,6vw,5rem)] leading-[0.92]">
+            Reach the
+            <span className="block text-ember">team</span>
           </h1>
-          <Waterline />
-          <p className="text-base leading-relaxed text-navy-900/80">
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ice/70">
             For commercial conversations, use the business enquiry form or call
             us. We do not publish unverified opening hours or visitor-center
             access on this page.
           </p>
-          <Button href="/business-enquiries">Discuss Your Water Needs</Button>
+          <div className="mt-8">
+            <Button href="/business-enquiries" variant="inverse">
+              Discuss Your Water Needs
+            </Button>
+          </div>
         </div>
+      </section>
 
-        <address className="space-y-4 border border-stone-100 bg-white/70 p-6 not-italic">
-          <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-mineral-600">
-            {site.name}
-          </h2>
-          {address.map((line) => (
-            <p key={line} className="text-base text-navy-900">
-              {line}
+      <section className="section-y bg-ice">
+        <div className="container-site">
+          <address className="max-w-xl space-y-4 border border-ink/10 bg-paper p-8 not-italic sm:p-10">
+            <h2 className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-ember">
+              {site.name}
+            </h2>
+            {address.map((line) => (
+              <p key={line} className="text-lg text-ink">
+                {line}
+              </p>
+            ))}
+            <p className="pt-2 text-lg text-ink">
+              Phone:{" "}
+              <a className="font-semibold text-mineral underline" href={site.phone.href}>
+                {site.phone.display}
+              </a>
             </p>
-          ))}
-          <p className="text-base text-navy-900">
-            Phone:{" "}
-            <a className="font-medium underline" href={site.phone.href}>
-              {site.phone.display}
-            </a>
-          </p>
-          <p className="text-base text-navy-900">
-            {site.fax.label}: {site.fax.display}
-          </p>
-        </address>
-      </div>
+            <p className="text-lg text-ink">
+              {site.fax.label}: {site.fax.display}
+            </p>
+          </address>
+        </div>
+      </section>
     </main>
   );
 }

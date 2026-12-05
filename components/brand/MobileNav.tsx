@@ -48,11 +48,11 @@ export function MobileNav({ items }: MobileNavProps) {
   }, [open]);
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         ref={triggerRef}
         type="button"
-        className="inline-flex h-11 min-w-11 items-center justify-center rounded-[var(--radius-control)] border border-navy-900/20 px-3 text-sm font-medium text-navy-900"
+        className="inline-flex h-11 min-w-11 items-center justify-center border border-ink/15 px-3 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-ink"
         aria-expanded={open}
         aria-controls="mobile-nav-dialog"
         onClick={() => setOpen(true)}
@@ -64,7 +64,7 @@ export function MobileNav({ items }: MobileNavProps) {
         id="mobile-nav-dialog"
         ref={dialogRef}
         aria-labelledby={titleId}
-        className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none border-0 bg-stone-50 p-0 text-navy-900 open:flex open:flex-col"
+        className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none border-0 bg-ink p-0 text-ice open:flex open:flex-col"
         onClose={() => setOpen(false)}
         onClick={(event) => {
           if (event.target === dialogRef.current) {
@@ -72,25 +72,25 @@ export function MobileNav({ items }: MobileNavProps) {
           }
         }}
       >
-        <div className="flex items-center justify-between border-b border-stone-100 px-5 py-4">
-          <h2 id={titleId} className="font-display text-lg font-semibold">
+        <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+          <h2 id={titleId} className="font-display text-2xl text-ice">
             Menu
           </h2>
           <button
             type="button"
-            className="inline-flex h-11 min-w-11 items-center justify-center rounded-[var(--radius-control)] border border-navy-900/20 text-sm font-medium"
+            className="inline-flex h-11 min-w-11 items-center justify-center border border-white/20 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-ice"
             onClick={() => setOpen(false)}
           >
             Close
           </button>
         </div>
 
-        <nav className="flex flex-1 flex-col gap-1 px-5 py-6" aria-label="Mobile">
+        <nav className="flex flex-1 flex-col gap-1 px-5 py-8" aria-label="Mobile">
           {items.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-[var(--radius-control)] px-3 py-3 text-base font-medium text-navy-900 hover:bg-white"
+              className="border-b border-white/10 px-1 py-4 font-display text-3xl text-ice"
               onClick={() => setOpen(false)}
             >
               {item.label}
@@ -98,13 +98,14 @@ export function MobileNav({ items }: MobileNavProps) {
           ))}
           <a
             href={site.phone.href}
-            className="mt-2 rounded-[var(--radius-control)] px-3 py-3 text-base font-medium text-mineral-600"
+            className="mt-6 px-1 text-sm font-semibold uppercase tracking-[0.16em] text-aqua"
           >
             Call {site.phone.display}
           </a>
-          <div className="mt-6">
+          <div className="mt-8">
             <Button
               href="/business-enquiries"
+              variant="inverse"
               className="w-full"
               onClick={() => setOpen(false)}
             >
